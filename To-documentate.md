@@ -1,4 +1,4 @@
-## Proposed skeleton
+## Proposed structure
 
 1. Home: intro, welcome, and links to the different pages of interest
 2. Architecture: how portus works, the theory behind it, could just be a link to the registry's configuration.
