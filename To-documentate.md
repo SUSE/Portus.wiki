@@ -9,3 +9,5 @@
 5. Teams & users: types of users (team roles, admin, etc.)
 6. Some tips on the installation of the application
   * The `config.yml` and the `config-local.yml` files.
+  * Explain what we do in the appliance
+  * Portus over https, distribution with tls enabled
