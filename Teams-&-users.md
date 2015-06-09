@@ -1,0 +1,1 @@
+types of users (team roles, admin, etc.)
