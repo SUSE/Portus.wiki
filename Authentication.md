@@ -81,3 +81,7 @@ Content-Length: 114
 ```
 
 It looks like *all* the requests sent to the registry are placed behind the authentication wall. The login request is not even initiated, everything halts as soon as the `GET /v2` request is sent.
+
+## To do
+
+Login/logout: allowed names, creating the admin user/normal users, etc.
