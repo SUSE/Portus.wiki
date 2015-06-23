@@ -23,6 +23,6 @@ The result of the previous example is that both `a` and `b` are false.
 
 Right now, we only have one configurable value: `gravatar`. This value takes a boolean and decides whether Portus should fetch the user's profile picture from [Gravatar](https://en.gravatar.com/) or not. It defaults to true.
 
-## Creating the admin user
+## Creating the first admin user
 
 To do
