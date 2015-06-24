@@ -12,7 +12,7 @@ All this information is stored in the database, so it can be visualized later on
 
 ![Current user activities](https://github.com/SUSE/Portus/blob/master/doc/activities.png)
 
-The "Admin" page shows some statistics about the application, and it the bottom you can see a list of activities. This list differs from the one that you can see in the "Activities" tab by listing all the activities, regardless if it's relevant to the current user or not. Therefore, an admin user will always have the possibility of monitoring the actions of the users in this application. However, this page is limited to 20 activities. If you want to view all the activities, you'll have to click at the link saying "View all activities". If you click this, you'll find the following:
+The "Admin" page shows some statistics about the application, and in the bottom you can see a list of activities. This list differs from the one that you can see in the "Activities" tab by listing all the activities, regardless if it's relevant to the current user or not. Therefore, an admin user will always have the possibility of monitoring the actions of the users in this application. However, this page is limited to 20 activities. If you want to view all the activities, you'll have to click at the link saying "View all activities". If you click this, you'll find the following:
 
 ![Admin activities](https://github.com/SUSE/Portus/blob/master/doc/admin-activities.png)
 
