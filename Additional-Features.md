@@ -16,7 +16,7 @@ The "Admin" page shows some statistics about the application, and in the bottom 
 
 ![Admin activities](https://github.com/SUSE/Portus/blob/master/doc/admin-activities.png)
 
-As you can see, this is the same list as the one shown in the admin page, but this one is not limited to 20 activities. Moreover, as you can see, in the top right cornet there is a button for downloading a CSV file with all the activities.
+As you can see, this is the same list as the one shown in the admin page, but this one is not limited to 20 activities. Moreover, as you can see, in the top right corner there is a button for downloading a CSV file with all the activities.
 
 ## Search
 
