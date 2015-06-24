@@ -23,3 +23,5 @@ As you can see, this is the same list as the one shown in the admin page, but th
 Portus has the ability to search for repositories. The searching is done by clicking on the search element that can be found in the top bar. After doing this, you can write what you're looking for and click enter. Something like this:
 
 ![Search](https://github.com/SUSE/Portus/blob/master/doc/search.gif)
+
+The found repositories abide to the permissions of the current user. Therefore, it's not possible for a user to accidentally find a repository that is out of his scope.
