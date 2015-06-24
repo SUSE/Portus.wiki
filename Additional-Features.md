@@ -8,7 +8,7 @@ One additional feature of Portus is that it monitors and registers all the activ
 - A namespace has been made public/private.
 - A repository has been pushed.
 
-All this information is stored in the database, so it can be visualized later on in either the "Activities" tab or the "Admin" one. The "Activities" tab is the one selected when you first enter in the application, and it shows all the activities that are relevant to the current user. An example:
+All this information is stored in the database, so it can be visualized later on in either the "Activities" tab or the "Admin" one. The "Activities" tab is the one selected when you first enter in Portus and it shows all the activities that are relevant to the current user. An example:
 
 ![Current user activities](https://github.com/SUSE/Portus/blob/master/doc/activities.png)
 
