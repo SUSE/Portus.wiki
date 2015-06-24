@@ -43,7 +43,7 @@ Right now, we only have one configurable value: `gravatar`. This value takes a b
 
 ## Creating the first admin user
 
-As explained [here](https://github.com/SUSE/Portus/wiki/Teams-&-users#adding-more-admin-users), an admin user can upgrade users to be administrators. But, how do we create the very first admin user? When you first install Portus, you don't have any user in the database. If this is the case, when you go to the "Sign up" page, you will find the following situation:
+As explained [here](https://github.com/SUSE/Portus/wiki/Teams,-Namespaces-and-users#adding-more-admin-users), an admin user can upgrade users to be administrators. But, how do we create the very first admin user? When you first install Portus, you don't have any user in the database. If this is the case, when you go to the "Sign up" page, you will find the following situation:
 
 ![Creating the Admin](https://github.com/SUSE/Portus/blob/master/doc/creating-admin.png)
 
