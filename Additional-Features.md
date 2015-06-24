@@ -1,4 +1,4 @@
-## Monitoring
+## Audit
 
 One additional feature of Portus is that it monitors and registers all the activities that users perform on the application. It registers the following kinds of actions:
 
