@@ -57,12 +57,12 @@ After that, edit the _config/secrets.yml_ file and set the path to the key at th
 
 Now portus application can encrypt the messages. The next step is to make the registry be able to verify those messages. In order to do that, edit the /etc/registry/config.yml, to use the rootcertbundle, and also to use https. Something like:
 
-_auth:_
-  _token:_
-    _realm: https://__HOSTNAME__/v2/token_
-    _service: __HOSTNAME__:5000_
-    _issuer: __HOSTNAME___
-    _rootcertbundle: /etc/registry/ssl.crt/portus.crt_
+    _auth:_
+      _token:_
+      _realm: https://__HOSTNAME__/v2/token_
+      _service: __HOSTNAME__:5000_
+      _issuer: __HOSTNAME___
+      _rootcertbundle: /etc/registry/ssl.crt/portus.crt_
 
 And finally, add the _CA.crt_ to the system by copying the _/etc/apache2/ssl.crt/$HOSTNAME-ca.crt_ into _/etc/pki/trust/anchors/_ and running _update-ca-certificates_ (assuming you are running on SUSE).
 
@@ -71,11 +71,11 @@ And finally, add the _CA.crt_ to the system by copying the _/etc/apache2/ssl.crt
 
 The second part of securing your installation, is to set up distribution to use TLS for communicating with the docker client. In order to do that, edit the /etc/registry/config.yml and add something like
 
-_http:_
-  _addr: :5000_
-  _tls:_
-    _certificate: /etc/registry/ssl.crt/portus.crt_
-    _key: /srv/Portus/config/server.key_
+    _http:_
+      _addr: :5000_
+      _tls:_
+        _certificate: /etc/registry/ssl.crt/portus.crt_
+        _key: /srv/Portus/config/server.key_
 
 This sets registry to use tls over http on port 5000. Make sure the cert and key files are those set up for apache2 (for simplicity we use only one certificate).
 
