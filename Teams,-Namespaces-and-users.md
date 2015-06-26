@@ -11,7 +11,7 @@ A `namespace` is simply a collection of repositories. Namespaces are the way in 
 
 ### Kinds of namespaces
 
-Namespaces group repositories, but we have to be have in mind that there are multiple types of namespaces. This is because besides team-owned namespaces, there are two more kinds of namespaces that are a bit special:
+Namespaces group repositories, but we have to have in mind that there are multiple types of namespaces. This is because besides team-owned namespaces, there are two more kinds of namespaces that are a bit special:
 
 | Kind | Description | Permissions |
 |------|-------------|-------------|
