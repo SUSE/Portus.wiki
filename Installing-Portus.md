@@ -81,7 +81,7 @@ This sets registry to use tls over http on port 5000. Make sure the cert and key
 
 The last and final part is to add the ca.crt to the clients machine. Like we did in the previous chapter, and if you are running the client on a different machine, import the _CA.crt_ to the system by copying the _/etc/apache2/ssl.crt/$HOSTNAME-ca.crt_ into _/etc/pki/trust/anchors/_ and running _update-ca-certificates_ (assuming you are running on SUSE).
 
-It may seem a little tedious but it is the way to make sure your installation is secured. If you don't want to do the setup, just download the appliance, which we have set up all of that for you.
+It may seem a little tedious but it is the way to make sure your installation is secured. If you don't want to do the setup, just download [the appliance](https://github.com/SUSE/Portus/wiki/Installing-Portus#the-appliance), where we have set up all of that for you.
 
 ## Creating the Registry
 
