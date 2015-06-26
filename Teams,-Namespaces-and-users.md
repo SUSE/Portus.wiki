@@ -20,9 +20,26 @@ Namespaces group repositories, but we have to have in mind that there are multip
 
 The global namespace gets created when installing Portus, after a registry has been created (see more about this [here](https://github.com/SUSE/Portus/wiki/Installing-Portus#creating-the-registry)). The personal namespace gets created when the user signs up.
 
-### UI (better title :P)
+### The Web interface for namespaces
 
-asdasdasd
+There are two main things that an user can do on the web site regarding namespaces:
+
+1. Creating a new namespace.
+2. Listing all the repositories from a given namespace.
+
+There are two ways of creating a namespace: one from the "Namespaces" tab, and the other from the "Teams" tab. In the "Namespaces" tab, you do this by clicking on the link on the top right corner that says "Create new namespace", as you can see in the following snapshot:
+
+![Creating a namespace](https://github.com/SUSE/Portus/blob/master/doc/creating-namespace-from-namespace.png)
+
+In order to do this from the "Teams" tab, the owner of the team has to click on the team in which the owner wants to create said namespace. Once this is done, the owner will just have to click on the link on the top right corner that says "Create new namespace", as you can see in the following snapshot:
+
+![Creating a namespace from the Team page](https://github.com/SUSE/Portus/blob/master/doc/creating-namespace-from-team.png)
+
+Note that only owners of a team can create new namespaces.
+
+Finally, in order to show the repositories that are accessible from a namespace, the user should go to the "Namespaces" tab and click on one of the listed namespaces. Note that this list gives all the namespaces in which the current user has access to. In order to list the namespaces from a specific team, one has to go the "Teams" tab and click on the wanted team. The page of a namespace just shows the repositories contained in each given namespace, and how many tags does the repository have. For example:
+
+![The namespace page](https://github.com/SUSE/Portus/blob/master/doc/namespace-page.png)
 
 ## Adding more admin users
 
