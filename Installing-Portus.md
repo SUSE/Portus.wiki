@@ -30,7 +30,43 @@ If you want to connect with ssh, you can only do that with a keypair, which, if 
 
 ## Portus over https, Distribution with tls enabled
 
-To do
+
+For security reasons you should use an encrypted channel. This means securing portus over https and docker distribution with tls.
+
+Ideally you would have a key, a certificate and a certificate authority. If you don't, you can create your own by running:
+
+gensslcert -C "$HOSTNAME" -o "SUSE Linux GmbH" -u "SUSE Portus example" -n "$HOSTNAME" -e kontakt-de@novell.com -c DE -l Nuremberg -s Bayern
+
+This will create a self signed certificate, which, even thought is not useful for authenticating, it is for encrypting.
+
+### Portus over https
+
+#### Apache with SSL
+
+First of all you need to configure apache2 to use _https._ Adapt the _/etc/apache2/vhosts/ssl.template_ to your host configuration. Make sure you have your key at _/etc/apache2/ssl.key/_ and the server certificate and the ca certificate at _/etc/apache2/ssl.crt/._
+
+Then enable _ssl_ on your apache2 configuration: In order to do that, see _/etc/apache2/listen.conf_ and make sure 443 port is listening and enable the module with _a2enmod ssl_.
+
+#### Comunication between Portus and registry with SSL
+
+Once you have apache2 ssl configuration enabled, you need make sure the user running apache2 can access the key. This is needed in order to use the same certificate for Portus communication.
+
+After that, edit the _config/secrets.yml_ file and set the path to the key at the _encryption_private_key_path_ variable.
+
+Now portus application can encrypt the messages. The next step is to make the registry be able to verify those messages. In order to do that, edit the /etc/registry/config.yml, to use the rootcertbundle, and also to use https. Something like:
+
+`auth:`
+  `token:`
+    `realm: https://__HOSTNAME__/v2/token`
+    `service: __HOSTNAME__:5000`
+    `issuer: __HOSTNAME__`
+    `rootcertbundle: /etc/registry/ssl.crt/portus.crt`
+
+And finally, add the _CA.crt_ to the system by copying the _/etc/apache2/ssl.crt/$HOSTNAME-ca.crt_ into _/etc/pki/trust/anchors/_ and running _update-ca-certificates_ (assuming you are running on SUSE).
+
+#### Registry with TLS for comunicating with docker client
+
+to do.
 
 ## Creating the Registry
 
