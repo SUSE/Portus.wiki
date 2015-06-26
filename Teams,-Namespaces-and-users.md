@@ -16,7 +16,7 @@ Namespaces group repositories, but we have to have in mind that there are multip
 |------|-------------|-------------|
 | Global | The one that belongs to the registry. | Only admin users can push. Everyone can pull. |
 | Team | The ones that belong to a team. | Defined by the [team](https://github.com/SUSE/Portus/wiki/Teams,-Namespaces-and-users#team-roles). |
-| Personal | Each user has its own namespace. | Only the user and the admin can push/pull |
+| Personal | Each user has its own namespace. | Only the user and administrators can push/pull |
 
 The global namespace gets created when installing Portus, after a registry has been created (see more about this [here](https://github.com/SUSE/Portus/wiki/Installing-Portus#creating-the-registry)). The personal namespace gets created when the user signs up.
 
