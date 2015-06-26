@@ -1,9 +1,8 @@
 ## Teams
 
-### Managing teams
-
 - Creating / deleting
-- Team roles
+
+## Team roles
 
 ## Namespaces
 
