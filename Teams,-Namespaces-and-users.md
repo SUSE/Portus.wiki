@@ -7,7 +7,7 @@
 
 ## Namespaces
 
-A `namespace` is simply a collection of repositories. Namespaces are the way in which Portus is able to manage repositories in a friendly and clear way. Each namespace belongs to a team. As we have seen in the [section about teams](https://github.com/SUSE/Portus/wiki/Teams,-Namespaces-and-users#teams), teams are the responsible of setting the push and pull permissions. Therefore, namespaces don't have to deal with permissions, they are just a tool for teams to aggregate repositories. Of course, each team can have multiple namespaces.
+A `namespace` is simply a collection of repositories. Namespaces are the way in which Portus is able to manage repositories in a friendly and clear way. Each namespace belongs to a team. As we have seen in the [section about teams](https://github.com/SUSE/Portus/wiki/Teams,-Namespaces-and-users#teams), teams are the responsible for setting the push and pull permissions. Therefore, namespaces don't have to deal with permissions, they are just a tool for teams to aggregate repositories. Of course, each team can have multiple namespaces.
 
 ### Kinds of namespaces
 
