@@ -35,7 +35,9 @@ For security reasons you should use an encrypted channel. This means securing po
 
 Ideally you would have a key, a certificate and a certificate authority. If you don't, you can create your own by running:
 
+```bash
 gensslcert -C "$HOSTNAME" -o "SUSE Linux GmbH" -u "SUSE Portus example" -n "$HOSTNAME" -e kontakt-de@novell.com -c DE -l Nuremberg -s Bayern
+```
 
 This will create a self signed certificate, which, even thought is not useful for authenticating, it is for encrypting.
 
