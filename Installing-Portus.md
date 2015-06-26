@@ -4,9 +4,11 @@
 
 In order to make it easier to test Portus, we have created an appliance which you can start in an openStack based cloud or locally with the virtualization solution that you like.
 
-In order to start it in an openStack based cloud, you can import the image from [here](http://download.opensuse.org/repositories/Virtualization:/containers:/Portus:/Release:/1.0.0/images/PortusAppliance.x86_64.qcow2).
+In order to start it in an openStack based cloud, you can import the [1.0.0 image](http://download.opensuse.org/repositories/Virtualization:/containers:/Portus:/Release:/1.0.0/images/PortusAppliance.x86_64.qcow2).
 
-If you want to start this appliance locally, download the appliance from [here](http://download.opensuse.org/repositories/Virtualization:/containers:/Portus:/Release:/1.0.0/images/PortusAppliance.x86_64.qcow2). It is on qcow2 format. You can use this format in qemu-kvm or you can convert this format to any that you need by using [qemu-img convert](http://linux.die.net/man/1/qemu-img).
+If you want to start this appliance locally, download the [1.0.0 image appliance](http://download.opensuse.org/repositories/Virtualization:/containers:/Portus:/Release:/1.0.0/images/PortusAppliance.x86_64.qcow2). It is on qcow2 format. You can use this format in qemu-kvm or you can convert this format to any that you need by using [qemu-img convert](http://linux.die.net/man/1/qemu-img).
+
+If you want to play with the development image, you can get it from [here](http://download.opensuse.org/repositories/Virtualization:/containers:/Portus/images/PortusAppliance.x86_64.qcow2). Feel free to contribute to the appliance by [branching it](https://build.opensuse.org/package/branch_dialog/Virtualization:containers:Portus/PortusAppliance) on the [openSUSE Build Service](http://build.opensuse.org).
 
 ### Firstboot
 
