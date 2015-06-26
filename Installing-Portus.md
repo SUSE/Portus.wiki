@@ -18,6 +18,10 @@ Until you have finished the first boot configuration, no network will be availab
 
 Make sure that the hostname you choose is resolvable (if it is a test hostname, add it to your /etc/hosts).
 
+![hostname configuration](https://github.com/SUSE/Portus/blob/master/doc/portus1stboot.png)
+
+![root password setup](https://github.com/SUSE/Portus/blob/master/doc/portus1stboot_2.png)
+
 ### Connect                
                      
 You can connect now to your appliance on http://_hostname_ (being _hostname_ the one you've configured in firstboot) and follow the instructions you'll find there.                                                             
