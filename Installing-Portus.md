@@ -69,7 +69,7 @@ And finally, add the `CA.crt` to the system by copying the `/etc/apache2/ssl.crt
 
 ### Distribution with TLS for communicating with Docker client
 
-The second part of securing your installation is to set up distribution to use TLS for communicating with the Docker client. In order to do that, edit the `/etc/registry/config.yml` file and add something like
+The second part of securing your installation is to set up distribution to use TLS for communicating with the Docker client. In order to do that, edit the `/etc/registry/config.yml` file and add something like:
 
 ```yaml
 http:
@@ -79,9 +79,9 @@ http:
     key: /srv/Portus/config/server.key
 ```
 
-This sets registry to use TLS over HTTP on port 5000. Make sure the cert and key files are those set up for apache2 (for simplicity we use only one certificate).
+This sets the Registry to use TLS over HTTP on port 5000. Make sure the cert and key files are those set up for apache2 (for simplicity we use only one certificate).
 
-The last and final part is to add the ca.crt to the clients machine. Like we did in the previous chapter, and if you are running the client on a different machine, import the _CA.crt_ to the system by copying the _/etc/apache2/ssl.crt/$HOSTNAME-ca.crt_ into _/etc/pki/trust/anchors/_ and running _update-ca-certificates_ (assuming you are running on SUSE).
+The last and final step is to add the `CA.crt` file to the clients machine. Just like we did in the previous section, and if you are running the client on a different machine, import the `CA.crt` to the system by copying the `/etc/apache2/ssl.crt/$HOSTNAME-ca.crt` into `/etc/pki/trust/anchors/` and running `update-ca-certificates` (assuming you are running on SUSE).
 
 It may seem a little tedious but it is the way to make sure your installation is secured. If you don't want to do the setup, just download [the appliance](https://github.com/SUSE/Portus/wiki/Installing-Portus#the-appliance), where we have set up all of that for you.
 
