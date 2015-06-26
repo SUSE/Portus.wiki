@@ -4,9 +4,9 @@
 
 In order to make it easier to test Portus, we have created an appliance which you can start in an openStack based cloud or locally with the virtualization solution that you like.
 
-In order to start it in an openStack based cloud, you can import the image from this [url](1.0.0-url).
+In order to start it in an openStack based cloud, you can import the image from (to be defined).
 
-If you want to start this appliance locally, download the appliance from [here](1.0.0-url). It is on qcow2 format. You can use this format in qemu-kvm or you can convert this format to any that you need by using [qemu-img convert](http://linux.die.net/man/1/qemu-img).
+If you want to start this appliance locally, download the appliance from (to be defined). It is on qcow2 format. You can use this format in qemu-kvm or you can convert this format to any that you need by using [qemu-img convert](http://linux.die.net/man/1/qemu-img).
 
 ### Firstboot
 
@@ -19,6 +19,8 @@ Make sure that the hostname you choose is resolvable (if it is a test hostname, 
 ### Connect                
                      
 You can connect now to your appliance on http://_hostname_ (being _hostname_ the one you've configured in firstboot) and follow the instructions you'll find there.                                                             
+
+If you want to connect with ssh, you can only do that with a keypair, which, if you are running it in an openstack cloud, you would have configured when launching the instance. If you are not running it on a cloud, you most probably won't have had your ssh keypair injected, and you can only connect by using the console with the password you had set up at firstboot.
 
 ## Portus over https, Distribution with tls enabled
 
