@@ -17,6 +17,12 @@ In the previous image, the current user was the owner of the team. Therefore, so
 
 ### Team roles
 
+The way to handle permissions within a team is by establishing roles for each team member. Roles are managed by team owner, and they are as follows:
+
+- Viewer: viewers can only pull from the repositories owned by the team.
+- Contributor: contributors can both pull and push from the repositories owned by the team.
+- Owner: owners have the same permissions as contributors, but they can also manage the list of team members. Owners can: add/remove team members and edit the role of team members.
+
 ## Namespaces
 
 A `namespace` is simply a collection of repositories. Namespaces are the way in which Portus is able to manage repositories in a friendly and clear way. Each namespace belongs to a team. As we have seen in the [section about teams](https://github.com/SUSE/Portus/wiki/Teams,-Namespaces-and-users#teams), teams are the responsible for setting the push and pull permissions. Therefore, namespaces don't have to deal with permissions, they are just a tool for teams to aggregate repositories. Of course, each team can have multiple namespaces.
