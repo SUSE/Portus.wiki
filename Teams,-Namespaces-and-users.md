@@ -17,7 +17,7 @@ In the previous image, the current user was the owner of the team. Therefore, so
 
 ### Team roles
 
-The way to handle permissions within a team is by establishing roles for each team member. Roles are managed by team owner, and they are as follows:
+The way to handle permissions within a team is by establishing roles for each team member. Roles are managed by team owners, and they are as follows:
 
 - **Viewer**: viewers can only pull from the repositories owned by the team.
 - **Contributor**: contributors can both pull and push from the repositories owned by the team.
