@@ -1,6 +1,19 @@
 ## Teams
 
-- Creating / deleting
+Teams are the way in which an organization can manage sets of users. Each team owns a set of namespaces, that are used to group repositories. Besides grouping namespaces, teams are used to manage the permissions in which each team member can push/pull certain repositories. This is done through [team roles](https://github.com/SUSE/Portus/wiki/Teams,-Namespaces-and-users#team-roles).
+
+The UI for managing teams is quite simple. First, you can go to the "Teams" page, and you will see something similar to this:
+
+![Creating a team](https://github.com/SUSE/Portus/blob/master/doc/creating-team.png)
+
+In the previous image you can see the form for creating a new team. Moreover, this page will list the teams in which the current user is a member. If you click to one of the teams, then you will go to this team's page. In there you can see listed the team members and the list of owned namespaces. It should be something similar to this:
+
+![The team page](https://github.com/SUSE/Portus/blob/master/doc/team-page.png)
+
+In the previous image, the current user was the owner of the team. Therefore, some UI elements are available to this user:
+
+- A widget that will allow us to edit the team role of each user.
+- A button that will allow us to remove a certain user.
 
 ### Team roles
 
