@@ -19,9 +19,9 @@ In the previous image, the current user was the owner of the team. Therefore, so
 
 The way to handle permissions within a team is by establishing roles for each team member. Roles are managed by team owner, and they are as follows:
 
-- Viewer: viewers can only pull from the repositories owned by the team.
-- Contributor: contributors can both pull and push from the repositories owned by the team.
-- Owner: owners have the same permissions as contributors, but they can also manage the list of team members. Owners can: add/remove team members and edit the role of team members.
+- **Viewer**: viewers can only pull from the repositories owned by the team.
+- **Contributor**: contributors can both pull and push from the repositories owned by the team.
+- **Owner**: owners have the same permissions as contributors, but they can also manage the list of team members. Owners can: add/remove team members and edit the role of team members.
 
 ## Namespaces
 
