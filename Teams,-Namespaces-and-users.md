@@ -60,7 +60,17 @@ Finally, in order to show the repositories that are accessible from a namespace,
 
 ![The namespace page](https://github.com/SUSE/Portus/blob/master/doc/namespace-page.png)
 
-## Adding more admin users
+## Users
+
+### Allowed names
+
+User names have to follow a specific format. This is done as a requirement of the registry. Moreover, note that more restrictions might be applied when we implement [LDAP support](https://github.com/SUSE/Portus/issues/150). Right now the restrictions are as follows:
+
+- Only lowercase ASCII letters and numbers are allowed.
+- The name has to be between 4 to 30 digits long.
+- The `portus` name is a reserved name of the application.
+
+### Adding more admin users
 
 Only the admin user can add more administrators to the system. In order to do it, the admin has to click the "Admin" tab, and then click "Users" in one of the top containers. Then, the admin should be seeing something similar to this:
 
