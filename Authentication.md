@@ -168,4 +168,4 @@ Processing by Api::V2::EventsController#create as JSON
 Completed 202 Accepted in 71ms (ActiveRecord: 59.2ms)
 ```
 
-As you can see, we are using [web hooks](https://github.com/docker/distribution/blob/master/docs/notifications.md) to notify the Portus application about the recent changes.
+As you can see, we are using [web hooks](https://github.com/docker/distribution/blob/master/docs/notifications.md) to notify the Portus application about the recent changes. One limitation of this is that the database could end up being inconsistent if Portus, for some reason, was unreachable when the Registry posted the newly pushed data. We are planning to solve this by taking advantage of the [Catalog API](https://github.com/SUSE/Portus/issues/199).
