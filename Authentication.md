@@ -42,6 +42,49 @@ Completed 401 Unauthorized in 0ms (ActiveRecord: 0.0ms)
 
 Again, we can see that it's responding a `401 Unauthorized`, for the same reason.
 
+## Login into the private Registry
+
+After reading the [previous section](https://github.com/SUSE/Portus/wiki/Authentication#unknown-user-tries-to-push-against-the-registry), it's now clear that we have to login first. We do this with [Docker's login](https://docs.docker.com/reference/commandline/login/) command. In the **client**, we do it like this:
+
+```
+vagrant@client:~> docker login registry.test.lan
+Username: mssola
+Password: 
+Email: anemail@example.com
+WARNING: login credentials saved in /home/vagrant/.dockercfg.
+Login Succeeded
+```
+
+The Registry is now allowing this user to be logged in. This is what we can read from the logs of the **Registry**:
+
+```
+Jul 06 14:42:42 registry.test.lan registry[5221]: time="2015-07-06T14:42:42Z" level=debug msg="authorizing request" http.request.host=registry.test.lan http.request.id=98eebe9f-649d-449c-8e5e-c4380cf25b43 http.request.method=GET http.request.remoteaddr="192.168.1.4:38454" 
+Jul 06 14:42:42 registry.test.lan registry[5221]: time="2015-07-06T14:42:42Z" level=error msg="error authorizing context: authorization token required" http.request.host=registry.test.lan http.request.id=98eebe9f-649d-449c-8e5e-c4380cf25b43 http.request.method=GET http.req
+Jul 06 14:42:42 registry.test.lan registry[5221]: time="2015-07-06T14:42:42Z" level=info msg="response completed" http.request.host=registry.test.lan http.request.id=98eebe9f-649d-449c-8e5e-c4380cf25b43 http.request.method=GET http.request.remoteaddr="192.168.1.4:38454" ht
+Jul 06 14:42:42 registry.test.lan registry[5221]: 192.168.1.4 - - [06/Jul/2015:14:42:42 +0000] "GET /v2/ HTTP/1.1" 401 114 "" "docker/1.6.2 go/go1.3.3 git-commit/7c8fca2 kernel/3.16.6-2-default os/linux arch/amd64"
+Jul 06 14:42:43 registry.test.lan registry[5221]: time="2015-07-06T14:42:43Z" level=debug msg="authorizing request" http.request.host=registry.test.lan http.request.id=68a53cfb-d59a-41db-a3ff-24f9f7db987a http.request.method=GET http.request.remoteaddr="192.168.1.4:38456" 
+Jul 06 14:42:43 registry.test.lan registry[5221]: time="2015-07-06T14:42:43Z" level=info msg="response completed" http.request.host=registry.test.lan http.request.id=68a53cfb-d59a-41db-a3ff-24f9f7db987a http.request.method=GET http.request.remoteaddr="192.168.1.4:38456" ht
+Jul 06 14:42:43 registry.test.lan registry[5221]: 192.168.1.4 - - [06/Jul/2015:14:42:43 +0000] "GET /v2/ HTTP/1.1" 200 2 "" "docker/1.6.2 go/go1.3.3 git-commit/7c8fca2 kernel/3.16.6-2-default os/linux arch/amd64"
+```
+
+The most important snippet of this log is `msg="authorizing request"`. That is, authorization works and this user is allowed to log in. This is what the **Portus application** is reporting about this action:
+
+```
+Started GET "/v2/token?account=mssola&service=registry.test.lan" for 192.168.1.4 at 2015-07-06 14:42:42 +0000
+Cannot render console from 192.168.1.4! Allowed networks: 127.0.0.1, ::1, 127.0.0.0/127.255.255.255
+Processing by Api::V2::TokensController#show as JSON
+  Parameters: {"account"=>"mssola", "service"=>"registry.test.lan"}
+  User Load (0.4ms)  SELECT  `users`.* FROM `users` WHERE `users`.`username` = 'mssola'  ORDER BY `users`.`id` ASC LIMIT 1
+   (0.2ms)  BEGIN
+  SQL (20.4ms)  UPDATE `users` SET `last_sign_in_at` = '2015-07-06 14:40:08', `current_sign_in_at` = '2015-07-06 14:42:43', `sign_in_count` = 6, `updated_at` = '2015-07-06 14:42:43' WHERE `users`.`id` = 1
+   (4.3ms)  COMMIT
+  Registry Load (0.2ms)  SELECT  `registries`.* FROM `registries` WHERE `registries`.`hostname` = 'registry.test.lan' LIMIT 1
+[jwt_token] [claim] {:iss=>"portus.test.lan", :sub=>"mssola", :aud=>"registry.test.lan", :exp=>1436194063, :nbf=>1436193758, :iat=>1436193758, :jti=>"DzFnjZvagWGfUMqgFwEcuSCGhoxUFjkSLoEvbMhxMv"}
+Completed 200 OK in 152ms (Views: 12.4ms | ActiveRecord: 25.5ms)
+```
+
+TODO: explain the JWT thingie
+
 ## Push against the registry
 
 The client has never been registered against portus.
