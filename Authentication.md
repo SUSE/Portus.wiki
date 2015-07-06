@@ -83,7 +83,7 @@ Processing by Api::V2::TokensController#show as JSON
 Completed 200 OK in 152ms (Views: 12.4ms | ActiveRecord: 25.5ms)
 ```
 
-TODO: explain the JWT thingie
+But wait, what are these `jwt_token`, `iss`, `aud`, etc. ? These are keys being used on the procedure of requesting an authorization token. You can read more about this [here](https://github.com/docker/distribution/blob/master/docs/spec/auth/token.md#requesting-a-token).
 
 ## Pushing an image after logging in
 
