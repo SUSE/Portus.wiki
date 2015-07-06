@@ -1,4 +1,10 @@
 
+This page is only for developers that want to get a better knowledge of how this application is order to establish authentication for private registries. In short, we implement the [authentication procedure](https://github.com/docker/distribution/blob/master/docs/spec/auth/token.md) from the Docker Registry HTTP API V2. In this page we are going to discuss:
+
+1. How an unauthorized user gets rejected when he tries to perform an action.
+2. How the login procedure actually works.
+3. How an authorized user is able to push an image.
+
 ## Unknown user tries to push against the Registry
 
 Imagine that you haven't logged in your private Registry. If that is the case, you won't be able to push images to it. Let's try this out. First, we setup an image to be used at our private registry:
