@@ -1,5 +1,5 @@
 
-This page is only for developers that want to get a better knowledge of how this application is order to establish authentication for private registries. In short, we implement the [authentication procedure](https://github.com/docker/distribution/blob/master/docs/spec/auth/token.md) from the Docker Registry HTTP API V2. In this page we are going to discuss:
+This page is only for developers that want to get a better knowledge of how this application is able to establish authentication for private registries. In short, we implement the [authentication procedure](https://github.com/docker/distribution/blob/master/docs/spec/auth/token.md) from the Docker Registry HTTP API V2. In this page we are going to discuss:
 
 1. How an unauthorized user gets rejected when he tries to perform an action.
 2. How the login procedure actually works.
