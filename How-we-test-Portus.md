@@ -1,6 +1,15 @@
 ## Tools being used
 
-to do
+All the tests are being written with [RSpec](http://rspec.info/), with some extra candy so it integrates flawlessly with the other tools that we are using. The test suite is located inside the `spec` directory, and it can be run with simply:
+
+```bash
+# Make sure to have have executed `bundle` before performing this.
+$ bundle exec rspec spec
+```
+
+The acceptance tests are particularly slower. This is because for these tests we use the combination [Capybara](http://jnicklas.github.io/capybara/) + [Poltergeist](https://github.com/teampoltergeist/poltergeist), and it requires the database to be truncated before running each test.
+
+After all tests have been run, we make a last check with [SimpleCov](https://github.com/colszowka/simplecov). This gem checks that the code coverage status is at 100%. This is a way in which we make sure that our test suite is as thorough as possible.
 
 ## Continuous integration
 
