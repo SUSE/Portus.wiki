@@ -91,7 +91,7 @@ Completed 200 OK in 152ms (Views: 12.4ms | ActiveRecord: 25.5ms)
 
 But wait, what are these `jwt_token`, `iss`, `aud`, etc. ? These are keys being used on the procedure of requesting an authorization token. You can read more about this [here](https://github.com/docker/distribution/blob/master/docs/spec/auth/token.md#requesting-a-token).
 
-Moreover, SUSE's Docker team made [this talk](https://github.com/mssola/docker-meetup-talk) in which from the slide 5 to the slide 23, we explained our journey on the implementation of this protocol. In order to see this talk, just clone it and open up the `index.html` file in a web browser.
+Moreover, the SUSE's Docker team made [this talk](https://github.com/mssola/docker-meetup-talk) in which from the slide 5 to the slide 23, we explained our journey on the implementation of this protocol. In order to see this talk, just clone it and open up the `index.html` file in a web browser.
 
 ## Pushing an image after logging in
 
