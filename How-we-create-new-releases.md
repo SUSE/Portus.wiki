@@ -1,10 +1,3 @@
-Todo
-
-Original contents:
-
-
-## Release
-
 In order to release we make use of the open build service. The process is:
 
 1. update VERSION file
