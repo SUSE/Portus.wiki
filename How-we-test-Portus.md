@@ -15,7 +15,7 @@ After all the tests have been run, we make a last check with [SimpleCov](https:/
 
 Every commit being pushed in the master branch (and every Pull Request against the master branch) goes through our continuous integration procedure. This consists on the following steps:
 
-1. [Travis-CI](https://travis-ci.org/SUSE/Portus) runs the test suite and `rubocop`. This way, Travis-CI makes sure that all tests are passing and that the submitted code is accepted by our code style. You can find the `.travis.yml` file being used [here](https://github.com/SUSE/Portus/blob/master/.travis.yml)
+1. [Travis-CI](https://travis-ci.org/SUSE/Portus) runs the test suite and `rubocop`. This way, Travis-CI makes sure that all tests are passing and that the submitted code is accepted by our code style. You can find the `.travis.yml` file being used [here](https://github.com/SUSE/Portus/blob/master/.travis.yml).
 2. After that the change gets sent to [CodeClimate](https://codeclimate.com/github/SUSE/Portus). CodeClimate checks the health of the codebase after the push has been made, and lastly it checks the code coverage of the test suite. Note that we get two reports for the code coverage: one from CodeClimate, and the other from SimpleCov. Also note that this step is skipped for Pull Requests.
 3. Last but not least, on success the results will be pushed to the [Open Build Service](https://build.opensuse.org/) through [this script](https://github.com/SUSE/Portus/blob/master/packaging/suse/package_and_push_to_obs.sh). Note that, just like the previous step, this will be skipped for Pull Requests.
 
