@@ -1,6 +1,6 @@
 ## Brief explanation
 
-The release procedure is quite straightforward and simple. Once a release has been done, the team meets to plan which features has to implement the next version. Once we agree on this, we set a more or less fixed date in which we should release the next stable version. Once we are around said date, we will release the next version whenever we feel that Portus is ready (while taking into account other stuff like documentation, etc.).
+The release procedure is quite straightforward and simple. Once a release has been done, the team meets to plan which features has to be implemented for the next version. Once we agree on this, we set a more or less fixed date in which we should release the next stable version. Once we are around said date, we will release the next version whenever we feel that Portus is ready (while taking into account other stuff like documentation, etc.).
 
 ## The procedure
 
