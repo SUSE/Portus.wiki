@@ -9,7 +9,7 @@ $ bundle exec rspec spec
 
 The acceptance tests are particularly slower. This is because for these tests we use the combination [Capybara](http://jnicklas.github.io/capybara/) + [Poltergeist](https://github.com/teampoltergeist/poltergeist), and it requires the database to be truncated before running each test.
 
-After all tests have been run, we make a last check with [SimpleCov](https://github.com/colszowka/simplecov). This gem checks that the code coverage status is at 100%. This is a way in which we make sure that our test suite is as thorough as possible.
+After all the tests have been run, we make a last check with [SimpleCov](https://github.com/colszowka/simplecov). This gem checks that the code coverage status is at 100%. This is a way in which we make sure that our test suite is as thorough as possible.
 
 ## Continuous integration
 
