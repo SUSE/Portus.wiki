@@ -11,7 +11,7 @@ First of all, we follow this steps on the Github repository:
 3. Push a commit with the message "Bump version X.Y.Z"
 4. Tag source code as X.Y.Z
 
-With the steps above, we have released the new stable release in Github. However, in SUSE we also make use of the [Open Build Service](http://openbuildservice.org/). So, after releasing on Github, we do the following on Open Build Service:
+With the steps above, we have released the new stable release in Github. However, in SUSE we also make use of the [Open Build Service](https://build.opensuse.org/). So, after releasing on Github, we do the following on Open Build Service:
 
 1. Create a project for X.Y.Z (e.g. `Virtualization:containters:Portus:Releases:X.Y.Z`).
 2. Submit all the packages there from `Virtualization:containers:Portus`.
