@@ -91,6 +91,8 @@ Completed 200 OK in 152ms (Views: 12.4ms | ActiveRecord: 25.5ms)
 
 But wait, what are these `jwt_token`, `iss`, `aud`, etc. ? These are keys being used on the procedure of requesting an authorization token. You can read more about this [here](https://github.com/docker/distribution/blob/master/docs/spec/auth/token.md#requesting-a-token).
 
+Moreover, SUSE's Docker team made [this talk](https://github.com/mssola/docker-meetup-talk) in which from the slide 5 to the slide 23, we explained our journey on the implementation of this protocol. In order to see this talk, just clone it and open up the `index.html` file in a web browser.
+
 ## Pushing an image after logging in
 
 If we have already logged in, we should be able to push images to our private registries. Imagine that we have the image `busybox:latest` and that our private registry is `registry.test.lan`. In this case, we should perform the following on the **client**:
