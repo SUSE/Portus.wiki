@@ -1,6 +1,6 @@
 ## Tools being used
 
-All the tests have been written with [RSpec](http://rspec.info/), with some extra candy so it integrates flawlessly with the other tools that we are using. The test suite is located inside the `spec` directory, and it can be run with simply:
+All the tests have been written with [RSpec](http://rspec.info/), with some extra candy so it integrates flawlessly with the other tools that we are using. The test suite is located inside the `spec` directory, and it can be run like this:
 
 ```bash
 # Make sure to have have executed `bundle` before performing this.
