@@ -35,6 +35,10 @@ $ docker-compose run rake db:migrate
 
 Now everything is ready to be used. Portus' UI will be accessible on [http://localhost:3000](http://localhost:3000).
 
+#### Demo
+
+[![asciicast](https://asciinema.org/a/23185.png)](https://asciinema.org/a/23185)
+
 ### Vagrant
 
 This project contains a Vagrant based development environment which consists of three nodes:
