@@ -2,6 +2,39 @@ This page describes some handy tips about running Portus on development mode.
 
 ## Virtualization
 
+### Docker
+
+It is possible to use `docker-compose` to spin up a small development/demo environment. The environment consists of two Docker containers linked together:
+
+* **web**: this is the container running Portus. It's based on the [official rails](https://registry.hub.docker.com/_/rails/) Docker image.
+* **db**: this is the container running the database required by Portus. It's based on the [official mariadb](https://registry.hub.docker.com/_/mariadb/) Docker image.
+
+First of all ensure you have [docker-compose](https://www.docker.com/docker-compose) installed. Then do:
+
+```
+$ docker-compose up
+```
+
+This will:
+  * Download the `rails` Docker image from the Docker Hub.
+  * Build the `web` Docker image.
+  * Download the `mariadb` docker image from the Docker Hub.
+  * Start the `db` container and link it against a running insitance of the `web` container.
+
+The next step is to create Portus' database:
+
+```
+$ docker-compose run web rake db:create
+```
+
+Then populate the database by running Rails' migrations (**note well:** this might need to be done from time to time, when new migrations are added):
+
+```
+$ docker-compose run rake db:migrate
+```
+
+Now everything is ready to be used. Portus' UI will be accessible on [http://localhost:3000](http://localhost:3000).
+
 ### Vagrant
 
 This project contains a Vagrant based development environment which consists of three nodes:
@@ -17,7 +50,3 @@ Port 80 of the `portus` node is forwarded to port 5000 of the machine running th
 At the same time all the Portus' checkout is shared inside of all the boxes under the `/vagrant` path. That makes possible to develop portus on your laptop and have the changes automatically sent to the `portus` box.
 
 **Note well:** this is just a development environment. Portus is running with `RAILS_ENV` set to `development`. The communication between all the nodes is not protected by SSL.
-
-### Docker
-
-To do. Waiting for PR [#212](https://github.com/SUSE/Portus/pull/212).
