@@ -30,7 +30,7 @@ $ docker-compose run web rake db:create
 Then populate the database by running Rails' migrations (**note well:** this might need to be done from time to time, when new migrations are added):
 
 ```
-$ docker-compose run rake db:migrate
+$ docker-compose run web rake db:migrate
 ```
 
 Now everything is ready to be used. Portus' UI will be accessible on [http://localhost:3000](http://localhost:3000).
