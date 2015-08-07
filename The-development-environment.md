@@ -18,7 +18,7 @@ This environment is meant for **development/playground** purposes. Known limitat
 
 #### Initial setup
 
-First of all ensure you have [docker-compose](https://www.docker.com/docker-compose) installed. Then do:
+First of all ensure you have [docker-compose](https://www.docker.com/docker-compose) installed. Note that this setup is known to fail on NFS. Then do:
 
 ```
 $ ./compose-setup.sh
