@@ -12,7 +12,7 @@ To fix this situation and others, we make use of the Catalog API that is provide
 
 ### The Catalog API
 
-The Docker distribution project exposes a [Catalog API](https://github.com/docker/distribution/blob/master/docs/spec/api.md#listing-repositories) since version 2.1.0. By exposing this API, it's possible for Portus to check the consistency of the database with the registry. This is done in a job that periodically 
+The Docker distribution project exposes a [Catalog API](https://github.com/docker/distribution/blob/master/docs/spec/api.md#listing-repositories) since version 2.1.0. By exposing this API, it's possible for Portus to check the consistency of the database with the registry. This is done in a job that periodically performs a synchronization operation.
 
 This is done with the `crono` gem. In order to run this job periodically you should run the following command:
 
