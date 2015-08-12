@@ -18,7 +18,7 @@ This is done with the `crono` gem. In order to run this job periodically you sho
 
     $ bundle exec crono
 
-Also note that this can come in handy if you are migrating an already existing registry to Portus, since it will sync everything from the registry to Portus automatically. This job is set to execute every 10 minutes, but this can be changed with the `CATALOG_CRON` environment variable. The value of this environment value has to be formatted as <number>.<hours/minutes/seconds>. For example: "2.minutes", "10.seconds", "1.hours". A customized example:
+Also note that this can come in handy if you are migrating an already existing registry to Portus, since it will sync everything from the registry to Portus automatically. This job is set to execute every 10 minutes, but this can be changed with the `CATALOG_CRON` environment variable. The value of this environment value has to be formatted as \<number\>.\<hours/minutes/seconds\>. For example: "2.minutes", "10.seconds", "1.hours". A customized example:
 
     $ RAILS_ENV=production CATALOG_CRON="2.minutes" bundle exec crono
 
