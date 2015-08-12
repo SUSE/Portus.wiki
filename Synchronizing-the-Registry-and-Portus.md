@@ -12,4 +12,14 @@ To fix this situation and others, we make use of the Catalog API that is provide
 
 ### The Catalog API
 
-To do
+The Docker distribution project exposes a [Catalog API](https://github.com/docker/distribution/blob/master/docs/spec/api.md#listing-repositories) since version 2.1.0. By exposing this API, it's possible for Portus to check the consistency of the database with the registry. This is done in a job that periodically 
+
+This is done with the `crono` gem. In order to run this job periodically you should run the following command:
+
+    $ bundle exec crono
+
+Also note that this can come in handy if you are migrating an already existing registry to Portus, since it will sync everything from the registry to Portus automatically. This job is set to execute every 10 minutes, but this can be changed with the `CATALOG_CRON` environment variable. The value of this environment value has to be formatted as <number>.<hours/minutes/seconds>. For example: "2.minutes", "10.seconds", "1.hours". A customized example:
+
+    $ RAILS_ENV=production CATALOG_CRON="2.minutes" bundle exec crono
+
+Note though, that you should only do this if you are installing Portus manually. If you are using either the Vagrant/Docker setups or the appliance, you will not have to deal this. A systemd service file has been provided for this, see... (TODO).
