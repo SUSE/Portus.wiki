@@ -172,4 +172,4 @@ Completed 202 Accepted in 71ms (ActiveRecord: 59.2ms)
 
 As you can see, we are using [web hooks](https://github.com/docker/distribution/blob/master/docs/notifications.md) to notify the Portus application about the recent changes.
 
-One limitation of this is that the database could end up being inconsistent if Portus, for some reason, was unreachable when the Registry posted the newly pushed data. We are planning to solve this by taking advantage of the [Catalog API](https://github.com/SUSE/Portus/issues/199).
+One limitation of this is that the database could end up being inconsistent if Portus, for some reason, was unreachable when the Registry posted the newly pushed data. This is not an issue for Portus, because it takes advantage of the [Catalog API](https://github.com/docker/distribution/blob/master/docs/spec/api.md#listing-repositories). More specifically, there is a job that runs on the background that continuously fetches the catalog and then updates Portus' database if needed.
