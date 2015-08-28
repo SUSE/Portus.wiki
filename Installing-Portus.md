@@ -104,9 +104,20 @@ settings:
 settings:
   a: false
 ```
-The result of the previous example is that both `a` and `b` are false.
+The result of the previous example is that both `a` and `b` are false. These are the configurable values, with their default values:
 
-Right now, we only have one configurable value: `gravatar`. This value takes a boolean and decides whether Portus should fetch the user's profile picture from [Gravatar](https://en.gravatar.com/) or not. It defaults to true.
+```yml
+settings:
+  # This value takes a boolean and decides whether Portus should fetch the user's
+  # profile picture from Gravatar (https://en.gravatar.com/) or not.
+  gravatar: true
+
+# NOTE: WIP
+ldap:
+  enabled: false
+  hostname: "ldap_hostname"
+  port: 389
+```
 
 ## Creating the first admin user
 
