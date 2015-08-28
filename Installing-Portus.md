@@ -108,8 +108,8 @@ The result of the previous example is that both `a` and `b` are false. These are
 
 ```yml
 settings:
-  # This value takes a boolean and decides whether Portus should fetch the user's
-  # profile picture from Gravatar (https://en.gravatar.com/) or not.
+  # This value takes a boolean and decides whether Portus should fetch the
+  # user's profile picture from Gravatar (https://en.gravatar.com/) or not.
   gravatar: true
 
 # NOTE: WIP
