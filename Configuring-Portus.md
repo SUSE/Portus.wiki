@@ -29,7 +29,7 @@ In this case, the environment variables that can be used are `PORTUS_FEATURE_ENA
 
 ### Gravatar
 
-If enabled, then the profile picture will be picked from the Gravatar associated with each user. See: https://en.gravatar.com/. Otherwise, a default icon will be shown.
+If enabled, then the profile picture will be picked from the [Gravatar](https://en.gravatar.com/) associated with each user. Otherwise, a default icon will be shown.
 
 ```yaml
 gravatar:
