@@ -71,3 +71,5 @@ As explained [here](https://github.com/SUSE/Portus/wiki/Teams,-Namespaces-and-us
 ![Creating the Admin](https://github.com/SUSE/Portus/blob/master/doc/creating-admin.png)
 
 That is, the "Sign up" form is telling you that the user to be created will be an admin. Therefore, in order to create the first admin user, you just have to proceed as usual and fill the "Sign up" form for this user. After doing this, the "Sign up" form will not be able to create administrators, but only regular users.
+
+However, if LDAP support is enabled, the first user that logs in with LDAP credentials will be automatically an admin.
