@@ -2,7 +2,7 @@ Portus can be configured to use an LDAP server for the authentication. This mean
 
 Even if users are authenticated through the LDAP server, Portus needs to store them in its database in order to perform all the interaction with the registry. Because of this, you have to be aware that some of the characters that are allowed in the user name on an LDAP server are not allowed in Portus (this is a restriction from Docker). Portus will try to generate a new name for invalid names (by removing invalid characters, and appending a random number to it if it clashes). This given name is the one that will be used when interacting with namespaces and the registry. To put it simply:
 
-- The real LDAP name is only used for authentication (both in Portus, and in the Docker CLI client).
+- The real LDAP name is only used for authentication (both in Portus, and in the Docker CLI).
 - The generated name is the one that will be used for creating the user's namespace.
 
 Another issue to be discussed is the email. There is no standard way to specify email accounts in LDAP servers, so everyone can do it in different ways. The approach taken by Portus is to not do anything at all. In this case, no email will be set when login for the first time, and the user will always be redirected to a page asking for an email. This page looks like this:
