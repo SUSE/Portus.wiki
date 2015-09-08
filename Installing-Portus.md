@@ -95,5 +95,5 @@ To do.
 
 Before you start using Portus, you have to configure it. This is thoroughly explained [here](https://github.com/SUSE/Portus/wiki/Configuring-Portus). In the configuration, make sure to check:
 
-- The configuration for LDAP support.
-- How to create the first admin user. (Read more [here](https://github.com/SUSE/Portus/wiki/Configuring-Portus#creating-the-first-admin-user)).
+- The configuration for LDAP support. (Read more [here](https://github.com/SUSE/Portus/wiki/Configuring-Portus#ldap-support))
+- How to create the first admin user. (Read more [here](https://github.com/SUSE/Portus/wiki/Configuring-Portus#creating-the-first-admin-user))
