@@ -25,6 +25,12 @@ feature:
 
 In this case, the environment variables that can be used are `PORTUS_FEATURE_ENABLED` and `PORTUS_FEATURE_VALUE`. Therefore, the name of the environment variables always start with `PORTUS` and then they follow the name of the keys.
 
+Note that environment variables override even values from the `config-local.yml` file. To sum this up, you can assume that Portus follows the following preference when reading a configuration value (listed from max. preference to least):
+
+1. Environment variables.
+2. The user-defined `config-local.yml` file.
+3. The default values from the `config.yml` file.
+
 ## List of configuration options
 
 ### Gravatar
