@@ -23,3 +23,9 @@ Also note that this can come in handy if you are migrating an already existing r
     $ RAILS_ENV=production CATALOG_CRON="2.minutes" bundle exec crono
 
 Note though, that you should only do this if you are installing Portus manually. If you are using either the Vagrant/Docker setups or the appliance, you will not have to deal this. A systemd service file has been provided for this, see... (TODO).
+
+### Synchronizing clocks between the Registry and Portus
+
+As pointed out by the issue [#9](https://github.com/SUSE/Portus/issues/9), if clocks are not synced between the private registry and Portus, problems may arise. This is because the token being generated in the authentication process has some attributes dealing with time (see the fields "nbf", "iat" and "exp" in the [specification](https://github.com/docker/distribution/blob/master/docs/spec/auth/token.md#requesting-a-token) for more info).
+
+It's encouraged to use [NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol) in order to prevent these issues from happening, since we cannot provide any fix inside of Portus itself.
