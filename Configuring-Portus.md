@@ -94,3 +94,13 @@ The other way to do this is to disable the `first_user_admin` configurable value
 ```
 $ rake portus:set_admin
 ```
+
+### Enforce SSL usage on production
+
+By default Portus will enforce usage of SSL when ran with the "production" environment. This is required for security reasons.
+
+The behaviour is controller by this configuration setting:
+```yml
+check_ssl_usage:
+  enabled: true
+```
