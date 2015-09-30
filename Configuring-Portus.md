@@ -42,6 +42,25 @@ gravatar:
   enabled: true
 ```
 
+### Email configuration
+
+```yaml
+email:
+  from: "portus@example.com"
+  name: "Portus"
+  reply_to: "no-reply@example.com"
+
+  smtp:
+    enabled: false
+    address: "smtp.example.com"
+    port: 587,
+    user_name: "username@example.com"
+    password: "password"
+    domain: "example.com"
+```
+
+Note that if **smtp** is disabled, then `sendmail` is used instead (the specific command being: `/usr/sbin/sendmail -i -t`).
+
 ### LDAP Support
 
 If enabled, then only users of the specified LDAP server will be able to use Portus.
