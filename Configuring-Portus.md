@@ -110,10 +110,16 @@ However, note if LDAP support is enabled, the first user that logs in with LDAP 
 
 ![Creating the Admin in LDAP](https://github.com/SUSE/Portus/blob/master/doc/ldap-admin.png)
 
-The other way to do this is to disable the `first_user_admin` configurable value. In this case, the first admin cannot be created from the Web UI, rather you have to use the `portus:set_admin` rake task. Therefore, you should access into the Portus application and run:
+The other way to do this is to disable the `first_user_admin` configurable value. In this case, the first admin cannot be created from the Web UI, rather you have to use the `portus:make_admin` rake task. Therefore, you should access into the Portus application and run:
 
 ```
-$ rake portus:set_admin
+$ rake portus:make_admin[<username>]
+```
+
+When Portus has been installed from RPM, this operation can be performed via `portusctl`:
+
+```
+portusctl make_admin <username>
 ```
 
 ### Enforce SSL usage on production
