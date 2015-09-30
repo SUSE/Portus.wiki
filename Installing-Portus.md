@@ -15,17 +15,20 @@ on the Open Build Service.
 ### Installing the RPM
 
 First of all you need to add the right repository and then install Portus.
+
 This can be done from the command line tool using `zypper` itself, but the easiest
 approach is to use *"1-click install"* feature offered by [software.opensuse.org](http://software.opensuse.org).
 
-Just follow [this](http://software.opensuse/org/package/Portus?search_term=Portus), select the right release
-of openSUSE/SUSE Linux Enterprise and click the *"1-click install"* button.
+Just follow [this](http://software.opensuse/org/package/Portus?search_term=Portus) link, select the right release
+of openSUSE/SUSE Linux Enterprise and then click the *"1-click install"* button.
 
-This will add the right repository to your machine and install the `Portus` RPM on your system.
+This will add the right repository to your machine and, at the same time, install the `Portus` RPM on your system.
 
 ### Portus's dependencies
 
 Portus requires a [MariaDB](https://mariadb.com/) instance running and, obviously, also a [Docker registry v2](https://github.com/docker/distribution) instance.
+
+Both MariaDB and Docker Registry can run on different hosts.
 
 #### Installing MariaDB
 
