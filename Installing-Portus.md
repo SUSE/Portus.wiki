@@ -155,6 +155,10 @@ The last and final step is to add the `CA.crt` file to the clients machine. Just
 
 It may seem a little tedious but it is the way to make sure your installation is secured. If you don't want to do the setup, just download [the appliance](https://github.com/SUSE/Portus/wiki/Installing-Portus#the-appliance), where we have set up all of that for you.
 
+### Known issues
+
+Since Docker Distribution 2.1, when Portus receives a web event regarding a tag being pushed, it has to make another HTTP request in order to get which tag was actually pushed. This works perfectly with either a development environment without SSL or with a production environment with SSL with our provided Passenger configuration. However, it's been reported that this does not work properly in some setups. In these setups, the Rails worker tries to use the same connection as the one used by the web event, and thus its gets stuck until the web event times out. In order to work-around this, in this scenario you need to setup your Rails instance so it uses more than one socket. An example of this work-around can be found [here](http://jordanhollinger.com/2011/12/19/deploying-with-thin/). If you want to read more about this issue, you can find the original issue: [Portus freezes when trying to get manifest after image push](https://github.com/SUSE/Portus/issues/373).
+
 ## Creating the Registry
 
 To do.
