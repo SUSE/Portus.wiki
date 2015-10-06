@@ -2,7 +2,7 @@ As you probably have noticied, there is a Passenger configuration bundled with t
 
 ## The Registry
 
-First of all, in this setup the private registry does not run behind NGinx. Moreover, for simplicity's sake all the SSL configuration has been placed inside of the `/etc/nginx/ssl` directory. With this in mind, our private registry has been configured like this:
+First of all, in this setup the private registry does not run behind NGinx. Moreover, for simplicity's sake, SSL keys/certificates are the same for both Portus and the registry, and all the SSL configuration has been placed inside of the `/etc/nginx/ssl` directory. With this in mind, our private registry has been configured like this:
 
 ```yaml
 version: 0.1
@@ -32,7 +32,7 @@ notifications:
       backoff: 1s
 ```
 
-As you can see, the registry follows a pretty straight-forward configuration. Some common pitfalls is to are too use wrong certificates/keys, or to not write hostname/ports properly. Just double-check that everything is as it should be in your case.
+As you can see, the registry follows a pretty straight-forward configuration. Some common pitfalls are to use wrong certificates/keys, or to not write hostname/ports properly. Just double-check that everything is as it should be in your case.
 
 ## NGinx
 
