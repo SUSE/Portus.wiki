@@ -72,6 +72,7 @@ ldap:
   port: 389
   method: "plain"
   base: ""
+  uid: "uid"
   guess_email:
     enabled: false
     attr: ""
@@ -82,6 +83,7 @@ Some notes:
 - **base**: The base where users are located (e.g. "ou=users,dc=example,dc=com").
 - **method**: The method of encryption between Portus and the LDAP server. It defaults to "plain", which means that the communication won't be encrypted. You can also use "simple_tls", to setup LDAP over SSL/TLS. However, the recommended value is "starttls", which sets StartTLS as the encryption method.
 - **guess_email**: Portus needs an email for each user, but there's no standard way to get that from LDAP servers. You can tell Portus how to get the email from users registered in the LDAP server with this configurable value.
+- **uid**: The attribute where Portus will look for the user ID when authenticating.
 
 There are three possibilities for the **guess_email** option:
 
