@@ -1,4 +1,4 @@
-As you probably have noticied, there is a Passenger configuration bundled with the rpm that is being built for Portus. That is, the production setup in which the Portus developers are continuously testing is with Apache in place. This doesn't mean, however, that Portus cannot run with other setups. In this page, an example will be provided where NGinx will be used to handle SSL for Portus.
+As you probably have noticed, there is a Passenger configuration bundled with the rpm that is being built for Portus. That is, the production setup in which the Portus developers are continuously testing is with Apache in place. This doesn't mean, however, that Portus cannot run with other setups. In this page, an example will be provided where NGinx will be used to handle SSL for Portus.
 
 ## The Registry
 
@@ -193,5 +193,44 @@ This configuration should already handle the fact that we require two sockets. T
 ```
 $ thin start -C config/thin.yml
 ```
+
+## Puma
+
+Alternatively, you can use Puma. In order to do this, you should change the `upstream` section of the NGinx configuration to:
+
+```
+upstream portus {
+  server unix:///PORTUS_LOCATION/tmp/sockets/puma.sock max_fails=1 fail_timeout=15s;
+}
+```
+
+And then, a Puma configuration that works quite nicely is:
+
+```ruby
+#!/usr/bin/env puma
+
+# Workers and connections.
+threads 1, 4
+workers 3
+bind "unix://#{File.join(Dir.pwd, "tmp/sockets/puma.sock")}"
+
+# Daemon config. It will save the pid to tmp/pids/puma.pid. All the output
+# from both stdout and stderr will be redirected to logs/puma.log.
+log_file = File.join(Dir.pwd, "log/puma.log")
+stdout_redirect log_file, log_file, true
+pidfile File.join(Dir.pwd, "tmp/pids/puma.pid")
+daemonize
+
+# Copy on write.
+preload_app!
+
+on_worker_boot do
+  ActiveSupport.on_load(:active_record) do
+    ActiveRecord::Base.establish_connection
+  end
+end
+```
+
+Just be sure to understand the configuration above and tweak it to your own needs. Restart NGinx and start your Puma instances to get Portus up and running.
 
 And hopefully that is all. Enjoy!
