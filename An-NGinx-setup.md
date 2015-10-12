@@ -231,6 +231,6 @@ on_worker_boot do
 end
 ```
 
-Just be sure to understand the configuration above and tweak it to your own needs. Restart NGinx and start your Puma instances to get Portus up and running.
+Just be sure to understand the configuration above and tweak it to your own needs (note that the config aboce assumes that you're calling Puma from the root of the project). Restart NGinx and start your Puma instances to get Portus up and running.
 
 And hopefully that is all. Enjoy!
