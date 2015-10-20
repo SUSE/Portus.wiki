@@ -10,3 +10,14 @@ Another issue to be discussed is the email. There is no standard way to specify 
 ![Profile page](https://github.com/SUSE/Portus/blob/master/doc/empty_email.png)
 
 Otherwise, you can tell Portus to be more clever and guess the email account of each user. This can be done through the *guess_email* configurable value. You can read more about this [here](https://github.com/SUSE/Portus/wiki/Configuring-Portus#ldap-support).
+
+### A note on security
+
+When you login with `docker login`, you will see the following warning:
+
+```
+WARNING: login credentials saved in /home/mssola/.docker/config.json
+Login Succeeded
+```
+
+If you take a look at that file, you'll see that the password is stored in plain text (base64). This is an long-standing issue in Docker (see [docker/docker#10318](https://github.com/docker/docker/issues/10318)).
