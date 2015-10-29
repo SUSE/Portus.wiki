@@ -28,6 +28,7 @@ Other documents related with developing Portus:
 SUSE officially supports Portus deployments on SUSE Linux Enterprise made with Apache and [Phusion passenger](https://www.phusionpassenger.com/).
 However there are alternatives deployment scenarios:
   * [NGinx](https://github.com/SUSE/Portus/wiki/An-NGinx-setup)
+  * [Portus and Registry on the same FQDN](https://github.com/SUSE/Portus/wiki/Portus-and-Docker-registry-on-the-same-FQDN-using-sub-URI): how to have both the services on the same fully qualified domain name without having to put them on "strange" ports.
 
 ## The theory behind Portus
 
