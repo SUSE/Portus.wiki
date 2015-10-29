@@ -67,7 +67,12 @@ Make sure you remove the old Apache2 configuration file created by `portusctl se
 
 Make sure you point apache to the right keys and certificates to use.
 
-**TODO:** write the names of the new apache2 modules to enable
+Enable the following Apache2 modules:
+```
+# a2enmod proxy
+# a2enmod proxy_http
+# a2enmod rewrite
+```
 
 Make sure you restart the apache2 process.
 
