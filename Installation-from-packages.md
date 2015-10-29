@@ -1,5 +1,3 @@
-## Installation from packages
-
 Portus can be installed from a RPM package on openSUSE and SUSE Linux Enterprise system.
 
 We provide up-to-date package from master's snapshots on a daily basis inside of the
@@ -10,7 +8,7 @@ Packages for stable releases of Portus can be found inside of
 [dedicated release projects](https://build.opensuse.org/project/subprojects/Virtualization:containers:Portus)
 on the Open Build Service.
 
-### Installing the RPM
+## Installing the RPM
 
 First of all you need to add the right repository and then install Portus.
 
@@ -22,13 +20,13 @@ of openSUSE/SUSE Linux Enterprise and then click the *"1-click install"* button.
 
 This will add the right repository to your machine and, at the same time, install the `Portus` RPM on your system.
 
-### Portus's dependencies
+## Portus's dependencies
 
 Portus requires a [MariaDB](https://mariadb.com/) instance running and, obviously, also a [Docker registry v2](https://github.com/docker/distribution) instance.
 
 Both MariaDB and Docker Registry can run on different hosts.
 
-#### Installing MariaDB
+### Installing MariaDB
 
 You can install MariaDB from the packages shipped with openSUSE/SUSE Linux Enterprise:
 
@@ -38,7 +36,7 @@ zypper in mariadb
 
 Make sure you invoke `/usr/bin/mysql_secure_installation` to secure your installation.
 
-#### Docker registry V2
+### Docker registry V2
 
 We maintain packages for Docker registry V2 named `docker-distribution-registry`.
 
@@ -46,7 +44,7 @@ SUSE Linux Enterprise customers can find the `docker-distribution-registry` insi
 
 openSUSE users can find the package inside of the [Virtualization:containers](https://build.opensuse.org/project/show/Virtualization:containers) project on the Open Build Service.
 
-### Initial setup
+## Initial setup
 
 The Portus RPM ships with a cli tool named `portusctl`. The tool can be run only by the `root` user and makes easier to manage Portus on openSUSE and SUSE Linux Enterprise systems.
 
@@ -60,7 +58,7 @@ The `setup` command takes multiple parameters. You can see all the options (and 
 
 Note well you have to pass the `--local-registry` flag to properly configure a Docker registry V2 instance running on the same host of Portus.
 
-### The default installation
+## The default installation
 
 The default installation have:
   * Portus served over HTTPS (all the certs are created by `portusctl`)
