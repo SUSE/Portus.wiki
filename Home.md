@@ -7,3 +7,4 @@
 ## Installation
 
 * [From packages](https://github.com/SUSE/Portus/wiki/installation-from-packages)
+* [Ready to be used appliance](https://github.com/SUSE/Portus/wiki/appliance)
