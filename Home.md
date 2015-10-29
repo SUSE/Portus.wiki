@@ -23,3 +23,13 @@ SUSE officially supports Portus deployments on SUSE Linux Enterprise made with A
 
 However there are alternatives deployment scenarios:
   * [NGinx](https://github.com/SUSE/Portus/wiki/An-NGinx-setup)
+
+## The theory behind Portus
+
+These documents illustrate several technical aspects of Portus. It's recommended to read them to have a better understanding of Portus and the Docker registry.
+
+  * [How authentication works](https://github.com/SUSE/Portus/wiki/Authentication)
+  * [Synchronizing the Registry and Portus](https://github.com/SUSE/Portus/wiki/Synchronizing-the-Registry-and-Portus)
+  * [Teams, namespaces and users](https://github.com/SUSE/Portus/wiki/Teams,-Namespaces-and-users)
+  * [Auditing and search features](https://github.com/SUSE/Portus/wiki/Additional-Features)
+
