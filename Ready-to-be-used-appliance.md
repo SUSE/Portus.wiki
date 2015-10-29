@@ -1,6 +1,4 @@
-## The Appliance
-
-### Import/Download
+## Import/Download
 
 In order to make it easier to test Portus, we have created an appliance which you can start in an [openStack](https://www.openstack.org/) cloud or locally with the virtualization solution that you like.
 
@@ -10,7 +8,7 @@ If you want to start this appliance locally, download the [1.0.1 image appliance
 
 If you want to play with the development image, you can get it from [here](http://download.opensuse.org/repositories/Virtualization:/containers:/Portus/images/PortusAppliance.x86_64.qcow2). Feel free to contribute to the appliance by [branching it](https://build.opensuse.org/package/branch_dialog/Virtualization:containers:Portus/PortusAppliance) on the [openSUSE Build Service](http://build.opensuse.org).
 
-### Firstboot
+## Firstboot
 
 This appliance has a firstboot configuration for root password and hostname. This will appear on your console, so make sure to look into that. 
 
@@ -22,7 +20,7 @@ Make sure that the hostname you choose is resolvable (if it is a test hostname, 
 
 ![root password setup](https://github.com/SUSE/Portus/blob/master/doc/portus1stboot_2.png)
 
-### Connect                
+## Connect                
                      
 You can connect now to your appliance on http://_hostname_ (being _hostname_ the one you've configured in firstboot) and follow the instructions you'll find there.                                                             
 
@@ -40,15 +38,15 @@ gensslcert -C "$HOSTNAME" -o "SUSE Linux GmbH" -u "SUSE Portus example" -n "$HOS
 
 This will create a self signed certificate, which, even though is not useful for authenticating, it is for encrypting.
 
-### Portus over https
+## Portus over https
 
-#### Apache with SSL
+### Apache with SSL
 
 First of all you need to configure `apache2` to use HTTPS. Adapt the `/etc/apache2/vhosts/ssl.template` file to your host configuration. Make sure you have your key at `/etc/apache2/ssl.key/` and the server certificate and the ca certificate at `/etc/apache2/ssl.crt/`.
 
 Then you have to enable SSL on your apache2 configuration. In order to do that, make sure that the `/etc/apache2/listen.conf` file is set to listen to the 443 port and enable the module with `a2enmod ssl`.
 
-#### Comunication between Portus and registry with SSL
+### Comunication between Portus and registry with SSL
 
 Once you have apache2 SSL configuration enabled, you need to make sure that the user running apache2 can access the key. This is needed in order to use the same certificate for Portus.
 
@@ -67,7 +65,7 @@ auth:
 
 And finally, add the `CA.crt` to the system by copying the `/etc/apache2/ssl.crt/$HOSTNAME-ca.crt` into `/etc/pki/trust/anchors/_ and running _update-ca-certificates` (assuming you are running on SUSE).
 
-### Distribution with TLS for communicating with Docker client
+## Distribution with TLS for communicating with Docker client
 
 The second part of securing your installation is to set up distribution to use TLS for communicating with the Docker client. In order to do that, edit the `/etc/registry/config.yml` file and add something like:
 
@@ -85,7 +83,7 @@ The last and final step is to add the `CA.crt` file to the clients machine. Just
 
 It may seem a little tedious but it is the way to make sure your installation is secured. If you don't want to do the setup, just download [the appliance](https://github.com/SUSE/Portus/wiki/Installing-Portus#the-appliance), where we have set up all of that for you.
 
-### Known issues
+## Known issues
 
 Since Docker Distribution 2.1, when Portus receives a web event regarding a tag being pushed, it has to make another HTTP request in order to get which tag was actually pushed. This works perfectly with either a development environment without SSL or with a production environment with SSL with our provided Passenger configuration. However, it's been reported that this does not work properly in some setups. In these setups, the Rails worker tries to use the same connection as the one used by the web event, and thus its gets stuck until the web event times out. In order to work-around this, in this scenario you need to setup your Rails instance so it uses more than one socket. An example of this work-around can be found [here](http://jordanhollinger.com/2011/12/19/deploying-with-thin/). If you want to read more about this issue, you can find the original issue: [Portus freezes when trying to get manifest after image push](https://github.com/SUSE/Portus/issues/373).
 
