@@ -17,7 +17,9 @@ These deployment strategies are **not meant for production**.
 * [Vagrant](https://github.com/SUSE/Portus/wiki/Vagrant-environment)
 * [Bare metal](https://github.com/SUSE/Portus/wiki/Bare-metal-development-environment)
 
-## Deployment setups
+## Deployment
+
+Must read document: [how to configure Portus](https://github.com/SUSE/Portus/wiki/Configuring-Portus)
 
 SUSE officially supports Portus deployments on SUSE Linux Enterprise made with Apache and [Phusion passenger](https://www.phusionpassenger.com/).
 
