@@ -1,0 +1,55 @@
+# Docker
+
+It is possible to use [docker-compose](https://github.com/docker/compose) to spin up a small development/demo environment. The environment consists of three Docker containers linked together:
+
+* **web**: this is the container running Portus. It's based on the [official rails](https://registry.hub.docker.com/_/rails/) Docker image.
+* **db**: this is the container running the database required by Portus. It's based on the [official mariadb](https://registry.hub.docker.com/_/mariadb/) Docker image.
+* **registry**: this is a the container running the latest version of the [Docker registry](https://github.com/docker/distribution) (aka distribution). It's based on the [official registry](https://registry.hub.docker.com/_/registry/) Docker image.
+
+This environment is meant for **development/playground** purposes. Known limitations:
+
+  * Portus uses a public and passwordless certificate stored inside of this git repository.
+  * Registry is **not** secured, everything is transmitted over http.
+  * The Docker host has two open two ports in order to make Portus and the registry reachable.
+
+## Initial setup
+
+First of all ensure you have [docker-compose](https://www.docker.com/docker-compose) installed. Note that this setup is known to fail on NFS. Then do:
+
+```
+$ ./compose-setup.sh
+```
+
+This will:
+  * Download the `rails` Docker image from the Docker Hub.
+  * Build the `portus_web` Docker image.
+  * Download the `mariadb` Docker image from the Docker Hub.
+  * Start the `portus_db` container and link it against a running instance of the `web` container.
+  * Download the `registry` Docker image from the Docker Hub
+  * Start the `portus_registry` container and link it against a running instance of the `web` container.
+  * Initialize Portus' database: database creation, run the migrations.
+
+Once the setup is done there are a couple of manual operations to perform on Portus:
+
+  * Create your account. The first user is going to be an administrators. Administrators are special users, they can do everything, including pushing to the global namespace of your registry.
+  * Associate your on-premise instance of the Docker registry.
+
+The setup script will print all these informations on the console.
+
+Portus' UI will be accessible on `http://<docker host>:3000`.
+The registry will be listening on `<docker host>:5000.
+
+## Normal usage
+
+Once the initial setup is done you can use `docker-compose` to handle everything.
+
+You can do:
+
+  * `docker-compose up` to start the whole environment
+  * `docker-compose stop` to stop the whole environment
+
+All the changes (database, registry) are stored into Docker volumes.
+
+## Demo
+
+[![asciicast](https://asciinema.org/a/24174.png)](https://asciinema.org/a/24174)
