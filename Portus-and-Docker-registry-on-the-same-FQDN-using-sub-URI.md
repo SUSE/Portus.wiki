@@ -1,5 +1,7 @@
 It is possible to have both Portus and Docker registry running on the same host using the same FQDN.
 
+Please **read the whole document** before trying to implement this solution.
+
 ## Big picture
 
 * Portus is going to be reachable by visiting: `https://docker.suse.con/portus`.
@@ -9,8 +11,8 @@ It is possible to have both Portus and Docker registry running on the same host 
 ## Installation
 
 These are the tools we are going to use:
-  * Portus
-  * Docker registry
+  * Portus.
+  * Docker registry.
   * Apache2 as web server.
   * [Phusion passenger](https://www.phusionpassenger.com/) to run Portus.
 
@@ -56,8 +58,8 @@ Create a new file `/etc/apache2/vhosts.d/portus_and_registry.conf`:
 </VirtualHost>
 ```
 
-This configuration will put Portus under the "/portus" sub-URI.
-At the same time all the requests that are **not** starting with "/portus" are going to be redirected to the Docker registry process. As you can see the Docker registry is now listening on port 5000 of localhost.
+This configuration will put Portus under the `/portus` sub-URI.
+At the same time all the requests that are **not** starting with `/portus` are going to be redirected to the Docker registry process. As you can see the Docker registry is now listening on port 5000 of localhost.
 
 Also note how both Portus and the Docker registry are served over HTTPS using the same set of certificates.
 
@@ -66,6 +68,8 @@ Make sure you remove the old Apache2 configuration file created by `portusctl se
 Make sure you point apache to the right keys and certificates to use.
 
 **TODO:** write the names of the new apache2 modules to enable
+
+Make sure you restart the apache2 process.
 
 ## Docker Registry
 
@@ -102,9 +106,11 @@ notifications:
 
 As you can see the `tls` configuration has been dropped; this is no longer needed because Apache2 is already encrypting all the network traffic.
 
-Also we changed all the urls referring to Portus.
+We also changed all the urls referring to Portus.
 
 Make sure you change all the occurrences of `docker.suse.con` with your FQDN.
+
+Make sure you restart the registry process.
 
 ## Portus configuration
 
@@ -112,7 +118,13 @@ Now you can log into Portus and define which Docker registry should be used. Pic
 
 ## Have fun
 
-Now you can push/pull images from "docker.suse.con". Portus can be accessed by visiting "https://docker.suse.con/portus".
+Now you can push/pull images from "docker.suse.con".
+
+Portus can be accessed by visiting "https://docker.suse.con/portus".
+
+Images can be tagged in that way:
+  * `docker.suse.con/busybox`
+  * `docker.suse.con/flavio/busybox`
 
 ## Issues
 
