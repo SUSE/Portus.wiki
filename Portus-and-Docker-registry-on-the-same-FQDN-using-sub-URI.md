@@ -133,11 +133,13 @@ Images can be tagged in that way:
 
 ## Issues
 
+### Broken notifications
+
 The configuration shown above works fine except for Docker registry notifications. Portus receives the notifications from the registry, but discards them because they are originated from "docker.suse.con:5000" instead of "docker.suse.con". We think this is a bug of the Docker registry, we already have a patch for it (**TODO** add link to pull request).
 
 In the meantime it's possible to have a workaround by doing some changes.
 
-### Portus
+#### Portus
 
 If you haven't defined the Docker registry to use just use the following data:
   * hostname: 127.0.0.1:5000
@@ -156,7 +158,7 @@ A quick way to do that is by using the Rails' interactive console. Assuming you 
 Registry.last.update(hostname: '127.0.0.1:5000', use_ssl: false)
 ```
 
-### Docker registry
+#### Docker registry
 
 Take the configuration show above and change the value for `service` under the `auth` section:
 ```yaml
@@ -167,3 +169,7 @@ auth:
     issuer: docker.suse.con
     rootcertbundle: /etc/registry/ssl.crt/portus.crt
 ```
+
+### Broken assets
+
+Some of the Portus' assets are broken because they are served from `FQDN/` instead of `FQDN/portus`. We are working to fix these issues, do not hesitate to file bugs pointing to broken pages. 
