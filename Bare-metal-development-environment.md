@@ -38,3 +38,5 @@ if [ "$cmd" = "restart" ]; then
 fi
 bundle exec pumactl -F $base/../puma.rb $cmd
 ```
+
+Note that this script assumes that the Puma configuration is placed in the parent directory of the Portus working directory.
