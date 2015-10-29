@@ -37,6 +37,7 @@ These documents illustrate several technical aspects of Portus. It's recommended
   * [Synchronizing the Registry and Portus](https://github.com/SUSE/Portus/wiki/Synchronizing-the-Registry-and-Portus)
   * [Teams, namespaces and users](https://github.com/SUSE/Portus/wiki/Teams,-Namespaces-and-users)
   * [Auditing and search features](https://github.com/SUSE/Portus/wiki/Additional-Features)
+  * [LDAP support](https://github.com/SUSE/Portus/wiki/LDAP-support)
 
 ## Release process
 
