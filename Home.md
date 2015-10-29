@@ -17,12 +17,15 @@ These deployment strategies are **not meant for production**.
 * [Vagrant](https://github.com/SUSE/Portus/wiki/Vagrant-environment)
 * [Bare metal](https://github.com/SUSE/Portus/wiki/Bare-metal-development-environment)
 
+Other documents related with developing Portus:
+* [How we test portus](https://github.com/SUSE/Portus/wiki/How-we-test-Portus)
+* [Contribution guidelines](https://github.com/SUSE/Portus/blob/master/CONTRIBUTING.md)
+
 ## Deployment
 
-Must read document: [how to configure Portus](https://github.com/SUSE/Portus/wiki/Configuring-Portus)
+**Must read document:** [how to configure Portus](https://github.com/SUSE/Portus/wiki/Configuring-Portus).
 
 SUSE officially supports Portus deployments on SUSE Linux Enterprise made with Apache and [Phusion passenger](https://www.phusionpassenger.com/).
-
 However there are alternatives deployment scenarios:
   * [NGinx](https://github.com/SUSE/Portus/wiki/An-NGinx-setup)
 
@@ -35,3 +38,6 @@ These documents illustrate several technical aspects of Portus. It's recommended
   * [Teams, namespaces and users](https://github.com/SUSE/Portus/wiki/Teams,-Namespaces-and-users)
   * [Auditing and search features](https://github.com/SUSE/Portus/wiki/Additional-Features)
 
+## Release process
+
+  * [How we create new releases](https://github.com/SUSE/Portus/wiki/How-we-create-new-releases)
