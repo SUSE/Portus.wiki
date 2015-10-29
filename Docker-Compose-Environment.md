@@ -1,5 +1,3 @@
-# Docker
-
 It is possible to use [docker-compose](https://github.com/docker/compose) to spin up a small development/demo environment. The environment consists of three Docker containers linked together:
 
 * **web**: this is the container running Portus. It's based on the [official rails](https://registry.hub.docker.com/_/rails/) Docker image.
