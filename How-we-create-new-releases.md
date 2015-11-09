@@ -7,7 +7,7 @@ The release procedure is quite straightforward and simple. Once a release has be
 First of all, we follow this steps on the Github repository:
 
 1. Create a new branch name "release/vX.Y", being X.Y the new version
-2. If this is going to be a supported version, meaning being released as an update for SLES (SUSE Linux Enterprise Server), review the gems in the Gemfile.lock: either add the new gems to SLES, or set the versions to the ones that are in SLES
+2. This branch will receive last-time updates/fixes, like for example reviewing the gems in the Gemfile.lock.
 3. Update the `VERSION` file (in that branch)
 4. Check whether the `CHANGELOG.md` file actually contains all the changes and that is not badly formatted
 5. Push a commit with the message "Bump version X.Y.Z"
