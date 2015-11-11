@@ -1,4 +1,4 @@
-![](http://suse.github.io/Portus/assets/images/logo.png)
+![](http://port.us.org/build/images/logo-header.png)
 
 [Main site](http://suse.github.io/Portus) | [User documentation](http://port.us.org/documentation.html) | [Issues](https://github.com/SUSE/Portus/issues)
 
