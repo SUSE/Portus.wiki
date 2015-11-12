@@ -21,7 +21,7 @@ Other documents related with developing Portus:
 These documents illustrate several technical aspects of Portus. It's recommended to read them to have a better understanding of Portus and the Docker registry.
 
 * [How authentication works](https://github.com/SUSE/Portus/wiki/Authentication)
-* [Synchronizing the Registry and Portus](https://github.com/SUSE/Portus/wiki/Synchronizing-the-Registry-and-Portus)
+* [Synchronizing the Registry and Portus](http://port.us.org/features/1_Synchronizing-the-Registry-and-Portus.html)
 
 ## Release process
 
