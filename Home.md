@@ -4,6 +4,8 @@
 
 # Topics covered by this wiki
 
+* [Where is our documentation?](https://github.com/SUSE/Portus/wiki/Where-is-the-documentation%3F)
+
 ## Development/playground environments
 
 These deployment strategies are **not meant for production**.
