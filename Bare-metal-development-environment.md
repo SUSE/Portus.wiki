@@ -1,6 +1,6 @@
 Maybe you want to write code for Portus with a bare metal setup. This is not recommended, since it might conflict with whatever you might have in your machine. Anyways, here there are some tips:
 
-- Maybe you want to take a look at some setups that are known to work, like [this](https://github.com/SUSE/Portus/wiki/An-NGinx-setup) NGinx setup.
+- Maybe you want to take a look at some setups that are known to work, like [this](http://port.us.org/docs/setups/3_nginx_bare_metal.html) NGinx setup.
 - In the `.gitignore` file we ignore a file named `bin/portus`. You might use this as a script that sets up everything to get Portus working.
 
 As an example of the above, you might configure an NGinx + Puma setup, and then have the following `bin/portus` script:
