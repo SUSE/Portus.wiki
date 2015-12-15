@@ -48,6 +48,18 @@ You can do:
 
 All the changes (database, registry) are stored into Docker volumes.
 
+## Changing the host
+
+Whenever you change the host, remember to remove two generated files: `docker/environment` and `docker/registry/config.yml`. Not doing so is a common pitfall, and it will result in Portus not working reliably. Instead, you will need to remove these files and execute the `compose-setup.sh` script again.
+
+## Remote Host
+
+The `compose-setup.sh` script respects previous values of the `$DOCKER_HOST` environment variable. Therefore, if you are targeting a remote host, you can call this script like this:
+
+    $ DOCKER_HOST=my.docker.host ./compose-setup.sh
+
+Before doing so, if you had executed this script before, just remember to [clean your previous environment](https://github.com/SUSE/Portus/wiki/Docker-Compose-Environment#changing-the-host).
+
 ## Known Issues
 
 * Docker compose `1.5.1` has an upstream bug which causes Portus to not function correctly. If you've tried to run Portus with `1.5.1`, remove the `docker/registry/config.yml` and `docker/environment` files and upgrade to the latest version of Docker compose.
