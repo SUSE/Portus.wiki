@@ -48,9 +48,10 @@ You can do:
 
 All the changes (database, registry) are stored into Docker volumes.
 
-## Known Bugs
+## Known Issues
 
-  * Docker compose `1.5.1` has an upstream bug which causes Portus to not function correctly. If you've tried to run Portus with `1.5.1`, remove the file `docker/registry/config.yml` and upgrade to the latest version of Docker compose.
+* Docker compose `1.5.1` has an upstream bug which causes Portus to not function correctly. If you've tried to run Portus with `1.5.1`, remove the `docker/registry/config.yml` and `docker/environment` files and upgrade to the latest version of Docker compose.
+* If you are using openSUSE, it's known that the firewall clashes with Docker's networking. You might need to stop the firewall and restart the docker daemon.
 
 ## Demo
 
