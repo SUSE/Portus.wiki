@@ -15,8 +15,8 @@ base="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )"
 if [ -z "$PORTUS_KEY_PATH" ]; then
     export PORTUS_KEY_PATH="/etc/nginx/ssl/registry.mssola.cat.key"
 fi
-if [ -z "$PORTUS_MACHINE_FQDN" ]; then
-    export PORTUS_MACHINE_FQDN="registry.mssola.cat"
+if [ -z "$PORTUS_USE_SSL" ]; then
+    export PORTUS_USE_SSL="true"
 fi
 
 # Check which command to use.
@@ -37,6 +37,15 @@ if [ "$cmd" = "restart" ]; then
     cmd="start"
 fi
 bundle exec pumactl -F $base/../puma.rb $cmd
+
+# Crono
+if [ -f "$base/tmp/pids/crono.pid" ]; then
+    kill -9 $(cat $base/tmp/pids/crono.pid)
+    rm $base/tmp/pids/crono.pid
+fi
+if [ "$cmd" != "stop" ]; then
+    bundle exec crono -P $base/tmp/pids/crono.pid -L $base/log/crono.log -d true
+fi
 ```
 
 Note that this script assumes that the Puma configuration is placed in the parent directory of the Portus working directory.
