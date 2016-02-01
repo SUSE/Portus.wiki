@@ -15,8 +15,10 @@ This environment is meant for **development/playground** purposes. Known limitat
 First of all ensure you have [docker-compose](https://www.docker.com/docker-compose) installed. Note that this setup is known to fail on NFS. Then do:
 
 ```
-$ ./compose-setup.sh
+$ ./compose-setup.sh -e my.hostname.ip
 ```
+
+The `-e` parameter provides this setup the IP to be used as the hostname. We used to deduce this value, but this proved to be prone to lots of bugs from different setups. Instead, we now require you to pass it for us. One usually correct value is the IP as given by the `ip address show docker0` command.
 
 This will:
   * Download the `rails` Docker image from the Docker Hub.
