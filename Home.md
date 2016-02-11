@@ -5,6 +5,7 @@
 # Topics covered by this wiki
 
 * [Where is our documentation?](https://github.com/SUSE/Portus/wiki/Where-is-the-documentation%3F)
+* [Supported Docker versions](https://github.com/SUSE/Portus/wiki/Supported-Docker-versions)
 
 ## Development/playground environments
 
