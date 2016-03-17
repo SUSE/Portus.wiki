@@ -1,6 +1,6 @@
 ![](http://port.us.org/build/images/logo.png)
 
-[Main site](http://suse.github.io/Portus) | [User documentation](http://port.us.org/documentation.html) | [Issues](https://github.com/SUSE/Portus/issues)
+[Main site](http://suse.github.io/Portus) | [User documentation](http://port.us.org/documentation.html) | [Mailing list](https://groups.google.com/forum/#!forum/portus-dev) | [Issues](https://github.com/SUSE/Portus/issues)
 
 # Topics covered by this wiki
 
