@@ -18,6 +18,7 @@ These deployment strategies are **not meant for production**.
 Other documents related with developing Portus:
 * [How we test portus](https://github.com/SUSE/Portus/wiki/How-we-test-Portus)
 * [Contribution guidelines](https://github.com/SUSE/Portus/blob/master/CONTRIBUTING.md)
+* [Graph of Portus' DB relationships](https://github.com/SUSE/Portus/blob/master/doc/database.png)
 
 ## The theory behind Portus
 
