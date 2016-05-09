@@ -17,8 +17,23 @@ Integration tests are special tests that test how Portus interacts with differen
 
 Developers might want to setup RSpec tag to ease up the development procedure. This is all well-handled by the integration `helpers.rb` file, but it also accepts additional tags:
 
-- `distribution`: either a string or an array, you can specify the versions of Docker distribution to be tested. This is particularly useful if you want tests to not slow you down when developing your feature or fix.
+- `distribution`: either a string or an array, you can specify the versions of Docker distribution to be tested. This is particularly useful if you want tests to not slow you down when developing your feature or fix. The available tags are defined in the `SUPPORTED_DISTRIBUTION_VERSIONS` constant inside of the `helpers.rb` file.
 - `skip`: a boolean that will tell RSpec whether this block has to be skipped altogether or not.
+
+Moreover, the `helper.rb` also define useful methods like `create_user`, `login`, etc. that can help you when writing integration tests. Every method has been documented there, so it's recommended to read the `helper.rb` file a bit.
+
+An example
+
+```ruby
+integration "Makes sure that it works on Docker Distribution 2.4", distribution: "2.4.0" do
+  it "works on 2.4" do
+    name, email, password = "test", "test@example.org", "12341234"
+
+    create_user(name, email, password, true)
+    expect { login(name, password, email) }.not_to raise_error
+  end
+end
+```
 
 Besides that, when you run integration tests the `integration` block will automatically attach an `integration` tag to your block. This is useful if you need to include/exclude integration tests. For example, you can tell RSpec to run everything except integration tests like this:
 
