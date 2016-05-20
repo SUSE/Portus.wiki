@@ -18,6 +18,9 @@ fi
 if [ -z "$PORTUS_USE_SSL" ]; then
     export PORTUS_USE_SSL="true"
 fi
+if [ -z "$PORTUS_MACHINE_FQDN" ]; then
+    export PORTUS_MACHINE_FQDN="registry.mssola.cat"
+fi
 
 # Check which command to use.
 cmd="restart"
