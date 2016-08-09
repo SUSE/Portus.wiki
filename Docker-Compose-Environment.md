@@ -1,4 +1,4 @@
-It is possible to use [docker-compose](https://github.com/docker/compose) to spin up a small development/demo environment. The environment consists of three Docker containers linked together:
+It is possible to use [docker-compose](https://github.com/docker/compose) to spin up a small development/demo environment. For that, you need docker-compose 1.6 or later. The environment consists of three Docker containers linked together:
 
 * **web**: this is the container running Portus. It's based on the [official rails](https://registry.hub.docker.com/_/rails/) Docker image.
 * **db**: this is the container running the database required by Portus. It's based on the [official mariadb](https://registry.hub.docker.com/_/mariadb/) Docker image.
