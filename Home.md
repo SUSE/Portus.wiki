@@ -20,6 +20,7 @@ Other documents related with developing Portus:
 * [Testing the registry client](https://github.com/SUSE/Portus/wiki/Portus-as-a-Distribution-client)
 * [Contribution guidelines](https://github.com/SUSE/Portus/blob/master/CONTRIBUTING.md)
 * [Graph of Portus' DB relationships](https://github.com/SUSE/Portus/blob/master/doc/database.png)
+* [OBS projects used to produce RPMs for different versions](https://github.com/SUSE/Portus/wiki/OBS-projects)
 
 ## The theory behind Portus
 
