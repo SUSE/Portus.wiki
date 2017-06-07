@@ -1,5 +1,5 @@
 
-This page is only for developers that want to get a better knowledge of how this application is able to establish authentication for private registries. If you expected to get more information on LDAP support, just go its [wiki page](https://github.com/SUSE/Portus/wiki/LDAP-support). In short, we implement the [authentication procedure](https://github.com/docker/distribution/blob/master/docs/spec/auth/token.md) from the Docker Registry HTTP API V2. In this page we are going to discuss:
+This page is only for developers that want to get a better knowledge of how this application is able to establish authentication for private registries. If you expected to get more information on LDAP support, just go its [documentation page](http://port.us.org/features/2_LDAP-support.html). In short, we implement the [authentication procedure](https://github.com/docker/distribution/blob/master/docs/spec/auth/token.md) from the Docker Registry HTTP API V2. In this page we are going to discuss:
 
 1. How an unauthorized user gets rejected when he tries to perform an action.
 2. How the login procedure actually works.
@@ -170,6 +170,6 @@ Processing by Api::V2::EventsController#create as JSON
 Completed 202 Accepted in 71ms (ActiveRecord: 59.2ms)
 ```
 
-As you can see, we are using [web hooks](https://github.com/docker/distribution/blob/master/docs/notifications.md) to notify the Portus application about the recent changes.
+As you can see, we are using [web hooks](https://github.com/docker/distribution/blob/master/docs/configuration.md#notifications) to notify the Portus application about the recent changes.
 
 One limitation of this is that the database could end up being inconsistent if Portus, for some reason, was unreachable when the Registry posted the newly pushed data. This is not an issue for Portus, because it takes advantage of the [Catalog API](https://github.com/docker/distribution/blob/master/docs/spec/api.md#listing-repositories). More specifically, there is a job that runs on the background that continuously fetches the catalog and then updates Portus' database if needed.
