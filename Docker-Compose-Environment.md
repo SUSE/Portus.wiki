@@ -16,7 +16,7 @@ If you want a more secure and production-ready example using `docker-compose`, c
 
 ## Initial setup
 
-First of all ensure you have [docker-compose](https://www.docker.com/docker-compose) installed. Note that this setup is known to fail on NFS. Then do, make sure that the environment variables as defined in `.env` are what you desire. After that, simply run:
+First of all ensure you have [docker-compose](https://www.docker.com/docker-compose) installed. Note that this setup is known to fail on NFS. Then, make sure that the environment variables as defined in `.env` are what you desire. After that, simply run:
 
 ```
 $ docker-compose up
