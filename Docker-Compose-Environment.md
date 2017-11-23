@@ -1,6 +1,6 @@
 It is possible to use [docker-compose](https://github.com/docker/compose) to spin up a small development/demo environment. For that, you need docker-compose 1.6 or later. The environment consists of some Docker containers linked together:
 
-* **web**: this is the container running Portus. It's based on the [official rails](https://registry.hub.docker.com/_/rails/) Docker image.
+* **portus**: this is the container running Portus. It's based on the [official opensuse/ruby](https://hub.docker.com/r/opensuse/ruby/) Docker image.
 * **db**: this is the container running the database required by Portus. It's based on the [official mariadb](https://registry.hub.docker.com/_/mariadb/) Docker image.
 * **registry**: this is a the container running the latest version of the [Docker registry](https://github.com/docker/distribution) (aka distribution). It's based on the [official registry](https://registry.hub.docker.com/_/registry/) Docker image.
 * **webpack**: a helper container that will set up the frontend environment automatically for you.
