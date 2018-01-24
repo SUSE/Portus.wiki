@@ -5,6 +5,8 @@ It is possible to use [docker-compose](https://github.com/docker/compose) to spi
 * **registry**: this is a the container running the latest version of the [Docker registry](https://github.com/docker/distribution) (aka distribution). It's based on the [official registry](https://registry.hub.docker.com/_/registry/) Docker image.
 * **webpack**: a helper container that will set up the frontend environment automatically for you.
 * **background**: the [background process](http://port.us.org/docs/background.html) performs some needed tasks for the maintenance of Portus.
+* **clair**: a [CoreOS Clair](https://github.com/coreos/clair) process that you can use to test the [security vulnerability feature](http://port.us.org/features/6_security_scanning.html).
+* **postgres**: the database for clair.
 
 This environment is meant for **development/playground** purposes. Known limitations:
 
