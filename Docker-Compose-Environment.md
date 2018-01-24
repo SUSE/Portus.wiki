@@ -4,11 +4,11 @@ It is possible to use [docker-compose](https://github.com/docker/compose) to spi
 * **db**: this is the container running the database required by Portus. It's based on the [official mariadb](https://registry.hub.docker.com/_/mariadb/) Docker image.
 * **registry**: this is a the container running the latest version of the [Docker registry](https://github.com/docker/distribution) (aka distribution). It's based on the [official registry](https://registry.hub.docker.com/_/registry/) Docker image.
 * **webpack**: a helper container that will set up the frontend environment automatically for you.
-* **crono**: the [crono process](http://port.us.org/features/1_Synchronizing-the-Registry-and-Portus.html) that keeps the data stored in the registry and in Portus' DB in sync.
+* **background**: the [background process](http://port.us.org/docs/background.html) performs some needed tasks for the maintenance of Portus.
 
 This environment is meant for **development/playground** purposes. Known limitations:
 
-  * Portus uses a public and passwordless certificate stored inside of this git repository.
+  * Portus uses a public and password-less certificate stored inside of this git repository.
   * Registry is **not** secured, everything is transmitted over http.
   * The Docker host has two open two ports in order to make Portus and the registry reachable.
 
