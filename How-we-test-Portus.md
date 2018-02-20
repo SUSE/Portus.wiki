@@ -13,7 +13,7 @@ After all the tests have been run, we make a last check with [SimpleCov](https:/
 
 ## Integration testing
 
-Integration tests are broken unless #1667 has already been fixed. So, for now use this command always:
+Integration tests are broken unless [#1667](https://github.com/SUSE/Portus/issues/1667) has already been fixed. So, for now use this command always:
 
     $ bundle exec rspec spec --tag ~integration
 
