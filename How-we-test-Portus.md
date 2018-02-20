@@ -13,29 +13,7 @@ After all the tests have been run, we make a last check with [SimpleCov](https:/
 
 ## Integration testing
 
-Integration tests are special tests that test how Portus interacts with different versions of Docker Distribution, LDAP, etc. This is all done through docker containers, and for each test we have to create & remove all the needed infrastructure, create the proper links, initialize everything, etc. This might look a bit scary, but for developers it has been all hidden inside of the [spec/integration/helpers.rb](spec/integration/helpers.rb) file. Therefore, developers can create integration tests just like it's done with any other RSpec test, but they have to embed everything inside of a `integration` block (e.g. instead of a `describe` block).
-
-Developers might want to setup RSpec tag to ease up the development procedure. This is all well-handled by the integration `helpers.rb` file, but it also accepts additional tags:
-
-- `distribution`: either a string or an array, you can specify the versions of Docker distribution to be tested. This is particularly useful if you want tests to not slow you down when developing your feature or fix. The available tags are defined in the `SUPPORTED_DISTRIBUTION_VERSIONS` constant inside of the `helpers.rb` file.
-- `skip`: a boolean that will tell RSpec whether this block has to be skipped altogether or not.
-
-Moreover, the `helper.rb` also define useful methods like `create_user`, `login`, etc. that can help you when writing integration tests. Every method has been documented there, so it's recommended to read the `helper.rb` file a bit.
-
-An example
-
-```ruby
-integration "Makes sure that it works on Docker Distribution 2.4", distribution: "2.4.0" do
-  it "works on 2.4" do
-    name, email, password = "test", "test@example.org", "12341234"
-
-    create_user(name, email, password, true)
-    expect { login(name, password, email) }.not_to raise_error
-  end
-end
-```
-
-Besides that, when you run integration tests the `integration` block will automatically attach an `integration` tag to your block. This is useful if you need to include/exclude integration tests. For example, you can tell RSpec to run everything except integration tests like this:
+Integration tests are broken unless #1667 has already been fixed. So, for now use this command always:
 
     $ bundle exec rspec spec --tag ~integration
 
