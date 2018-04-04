@@ -1,3 +1,5 @@
+**Important note**: remember that this page refers to a development environment. For examples closer to production see [this](https://github.com/SUSE/Portus/tree/master/examples).
+
 It is possible to use [docker-compose](https://github.com/docker/compose) to spin up a small development/demo environment. For that, you need docker-compose 1.6 or later. The environment consists of some Docker containers linked together:
 
 * **portus**: this is the container running Portus. It's based on the [official opensuse/ruby](https://hub.docker.com/r/opensuse/ruby/) Docker image.
