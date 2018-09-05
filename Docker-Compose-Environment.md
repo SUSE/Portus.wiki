@@ -16,8 +16,6 @@ This environment is meant for **development/playground** purposes. Known limitat
   * Registry is **not** secured, everything is transmitted over http.
   * The Docker host has two open two ports in order to make Portus and the registry reachable.
 
-If you want a more secure and production-ready example using `docker-compose`, check the example in `examples/compose`.
-
 ## Initial setup
 
 First of all ensure you have [docker-compose](https://www.docker.com/docker-compose) installed. Note that this setup is known to fail on NFS. Then, make sure that the environment variables as defined in `.env` are what you desire. After that, simply run:
